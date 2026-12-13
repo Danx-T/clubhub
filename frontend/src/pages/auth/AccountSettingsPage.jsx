@@ -37,8 +37,8 @@ export default function AccountSettingsPage() {
         <section className="card">
           <h2>Hesap Bilgileri ve KVKK</h2>
           <p className="text-muted">
-            ClubHub yalnızca minimum kişisel verilerinizi (ad-soyad ve e-posta) Supabase AB
-            (`eu-central-1`) sunucusunda saklar.
+            ClubHub yalnızca minimum kişisel verilerinizi (ad-soyad ve e-posta) Supabase AB{' '}
+            <strong>(eu-central-1)</strong> sunucusunda saklar.
           </p>
 
           <dl className="profile-grid">

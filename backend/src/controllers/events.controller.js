@@ -2,6 +2,7 @@ import { supabaseAdmin, isSupabaseConfigured } from '../config/supabase.js';
 
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_REGEX = /^\d{2}:\d{2}(:\d{2})?$/;
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function validateEventPayload(body, { partial = false } = {}) {
   const result = {};
@@ -58,7 +59,11 @@ export async function listEvents(req, res, next) {
       .order('event_time', { ascending: true });
 
     if (typeof req.query.clubId === 'string' && req.query.clubId.trim()) {
-      query = query.eq('club_id', req.query.clubId.trim());
+      const clubId = req.query.clubId.trim();
+      if (!UUID_REGEX.test(clubId)) {
+        return res.status(400).json({ error: 'Invalid clubId query parameter' });
+      }
+      query = query.eq('club_id', clubId);
     }
 
     const { data: events, error } = await query;

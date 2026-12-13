@@ -28,11 +28,13 @@ export default function ConfirmDeleteModal({ isOpen, onClose, onConfirm, loading
             anket yanıtlarınız KVKK kapsamında kalıcı olarak silinecektir.
           </div>
 
-          <label className="form-field">
+          <label className="form-field" htmlFor="delete-confirm-input">
             <span>
               Onaylamak için kutuya <strong>DELETE</strong> yazın:
             </span>
             <input
+              id="delete-confirm-input"
+              name="deleteConfirm"
               type="text"
               value={confirmText}
               onChange={(e) => setConfirmText(e.target.value)}
