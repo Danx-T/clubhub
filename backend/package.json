@@ -10,7 +10,8 @@
     "dev": "node --watch src/server.js",
     "db:verify": "node src/scripts/verifySchema.js",
     "db:seed:clubs": "node src/scripts/seedClubs.js",
-    "test:membership": "node src/scripts/testMembershipFlow.js"
+    "test:membership": "node src/scripts/testMembershipFlow.js",
+    "test:rbac": "node src/scripts/testRbacSecurity.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

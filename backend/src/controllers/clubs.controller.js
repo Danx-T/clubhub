@@ -80,6 +80,11 @@ export async function getClubById(req, res, next) {
       return res.status(404).json({ error: 'Club not found' });
     }
 
+    // Hide inactive clubs from non-staff users (RBAC edge case — WBS 5.1.1)
+    if (!club.is_active && req.user?.role !== 'staff') {
+      return res.status(404).json({ error: 'Club not found' });
+    }
+
     const [{ data: boardMembers }, { count: activeMemberCount }] = await Promise.all([
       supabaseAdmin
         .from('users')
@@ -244,12 +249,16 @@ export async function assignBoardMember(req, res, next) {
 
     const { data: club } = await supabaseAdmin
       .from('clubs')
-      .select('id, name')
+      .select('id, name, is_active')
       .eq('id', clubId)
       .single();
 
     if (!club) {
       return res.status(404).json({ error: 'Club not found' });
+    }
+
+    if (!club.is_active) {
+      return res.status(400).json({ error: 'Cannot assign board members to an inactive club' });
     }
 
     let userQuery = supabaseAdmin
