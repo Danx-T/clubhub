@@ -13,7 +13,8 @@
     "test:membership": "node src/scripts/testMembershipFlow.js",
     "test:rbac": "node src/scripts/testRbacSecurity.js",
     "test:acceptance": "node src/scripts/testAcceptance6Modules.js",
-    "prod:check": "node src/scripts/checkProdReadiness.js"
+    "prod:check": "node src/scripts/checkProdReadiness.js",
+    "smoke:test": "node src/scripts/runSmokeTests.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
