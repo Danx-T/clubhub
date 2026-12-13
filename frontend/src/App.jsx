@@ -1,0 +1,165 @@
+import React from 'react';
+import { Routes, Route, Navigate, Link } from 'react-router-dom';
+import { useAuth } from './context/AuthContext.jsx';
+import Navbar from './components/Navbar.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import LoginPage from './pages/auth/LoginPage.jsx';
+import SignupPage from './pages/auth/SignupPage.jsx';
+import AccountSettingsPage from './pages/auth/AccountSettingsPage.jsx';
+import ClubDirectoryPage from './pages/clubs/ClubDirectoryPage.jsx';
+import StaffClubManagementPage from './pages/clubs/StaffClubManagementPage.jsx';
+import MyMembershipsPage from './pages/memberships/MyMembershipsPage.jsx';
+import BoardMembershipQueuePage from './pages/memberships/BoardMembershipQueuePage.jsx';
+import BoardSurveyBuilderPage from './pages/surveys/BoardSurveyBuilderPage.jsx';
+import StudentSurveysPage from './pages/surveys/StudentSurveysPage.jsx';
+import EventsListPage from './pages/events/EventsListPage.jsx';
+import MyRegistrationsPage from './pages/events/MyRegistrationsPage.jsx';
+import BoardEventsAttendancePage from './pages/events/BoardEventsAttendancePage.jsx';
+import SummaryReportsPage from './pages/reports/SummaryReportsPage.jsx';
+
+function DashboardHome() {
+  const { user } = useAuth();
+
+  return (
+    <main className="container page-content">
+      <section className="card">
+        <h2>Hoş geldiniz, {user.full_name}</h2>
+        <p className="text-muted">
+          Üst menüden rolünüze uygun modüllere geçebilir, hesap ayarlarınızı ve KVKK tercihlerinizi
+          yönetebilirsiniz.
+        </p>
+        <div className="btn-row">
+          <Link to="/clubs" className="btn btn-primary">
+            Kulüp Rehberine Git
+          </Link>
+          <Link to="/account" className="btn btn-secondary">
+            Hesap Ayarları &amp; KVKK
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export default function App() {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="loading-screen">
+        <p>ClubHub yükleniyor...</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="app-shell">
+      <Navbar />
+
+      <Routes>
+        <Route path="/login" element={user ? <Navigate to="/" replace /> : <LoginPage />} />
+        <Route path="/signup" element={user ? <Navigate to="/" replace /> : <SignupPage />} />
+
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <DashboardHome />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/account"
+          element={
+            <ProtectedRoute>
+              <AccountSettingsPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/clubs"
+          element={
+            <ProtectedRoute>
+              <ClubDirectoryPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/staff/clubs"
+          element={
+            <ProtectedRoute allowedRoles={['staff']}>
+              <StaffClubManagementPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/memberships"
+          element={
+            <ProtectedRoute allowedRoles={['student', 'board_member']}>
+              <MyMembershipsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/board/members"
+          element={
+            <ProtectedRoute allowedRoles={['board_member']}>
+              <BoardMembershipQueuePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/surveys"
+          element={
+            <ProtectedRoute allowedRoles={['student', 'board_member']}>
+              <StudentSurveysPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/board/surveys"
+          element={
+            <ProtectedRoute allowedRoles={['board_member']}>
+              <BoardSurveyBuilderPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/events"
+          element={
+            <ProtectedRoute allowedRoles={['student', 'board_member']}>
+              <EventsListPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/my-registrations"
+          element={
+            <ProtectedRoute allowedRoles={['student', 'board_member']}>
+              <MyRegistrationsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/board/events"
+          element={
+            <ProtectedRoute allowedRoles={['board_member']}>
+              <BoardEventsAttendancePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/reports"
+          element={
+            <ProtectedRoute allowedRoles={['board_member', 'staff']}>
+              <SummaryReportsPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route path="*" element={<Navigate to={user ? '/' : '/login'} replace />} />
+      </Routes>
+    </div>
+  );
+}
