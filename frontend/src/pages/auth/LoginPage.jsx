@@ -35,9 +35,11 @@ export default function LoginPage() {
         {error && <div className="alert alert-error">{error}</div>}
 
         <form onSubmit={handleSubmit} className="form-stack">
-          <label className="form-field">
+          <label className="form-field" htmlFor="login-email">
             <span>E-posta Adresi</span>
             <input
+              id="login-email"
+              name="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -47,9 +49,11 @@ export default function LoginPage() {
             />
           </label>
 
-          <label className="form-field">
+          <label className="form-field" htmlFor="login-password">
             <span>Şifre</span>
             <input
+              id="login-password"
+              name="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}

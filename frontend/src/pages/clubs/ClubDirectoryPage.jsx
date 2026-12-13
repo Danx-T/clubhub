@@ -62,7 +62,12 @@ export default function ClubDirectoryPage() {
         method: 'POST',
         body: { club_id: clubId },
       });
-      setSuccess(res.message || 'Kulüp başvurunuz alındı.');
+      const targetClub = clubs.find((c) => c.id === clubId);
+      setSuccess(
+        targetClub
+          ? `${targetClub.name} için üyelik başvurunuz alındı.`
+          : 'Kulüp başvurunuz alındı.'
+      );
       setMyMemberships((prev) => ({
         ...prev,
         [clubId]: res.membership,
@@ -107,8 +112,11 @@ export default function ClubDirectoryPage() {
         </div>
 
         <input
+          id="club-search"
+          name="clubSearch"
           type="search"
           className="search-input"
+          aria-label="Kulüp veya faaliyet alanı ara"
           placeholder="Kulüp veya faaliyet alanı ara..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}

@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { apiRequest } from '../services/api.js';
 
-const DEFAULT_NOTICE = {
+const KVKK_NOTICE_TR = {
   law: '6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK)',
-  hostingRegion: 'Supabase Cloud — Avrupa Birliği (eu-central-1, Frankfurt)',
-  collectedPersonalData: ['Ad Soyad (Full Name)', 'E-posta Adresi (Email Address)'],
+  hostingRegion: 'Supabase Bulut — Avrupa Birliği (eu-central-1, Frankfurt)',
+  collectedPersonalData: ['Ad Soyad', 'E-posta Adresi'],
   excludedPersonalData: ['TC Kimlik No', 'Telefon Numarası', 'Adres', 'Öğrenci Numarası'],
   rights: [
     'Yalnızca kulüp üyeliği, etkinlik kaydı ve anket katılımı için gerekli minimum kişisel veriler işlenir.',
@@ -14,7 +14,7 @@ const DEFAULT_NOTICE = {
 };
 
 export default function KvkkConsentModal({ isOpen, onClose, onAccept }) {
-  const [notice, setNotice] = useState(DEFAULT_NOTICE);
+  const [regionLabel, setRegionLabel] = useState(KVKK_NOTICE_TR.hostingRegion);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -23,11 +23,13 @@ export default function KvkkConsentModal({ isOpen, onClose, onAccept }) {
     apiRequest('/auth/kvkk-notice')
       .then((data) => {
         if (active && data?.hostingRegion) {
-          setNotice(data);
+          const regionMatch = data.hostingRegion.match(/\(([^)]+)\)/);
+          const code = regionMatch ? regionMatch[1] : 'eu-central-1';
+          setRegionLabel(`Supabase Bulut — Avrupa Birliği (${code})`);
         }
       })
       .catch(() => {
-        // Fallback to DEFAULT_NOTICE if backend is offline
+        // Fallback to static Turkish EU region label
       });
 
     return () => {
@@ -48,28 +50,28 @@ export default function KvkkConsentModal({ isOpen, onClose, onAccept }) {
         </div>
 
         <div className="modal-body">
-          <p className="text-muted">{notice.law}</p>
+          <p className="text-muted">{KVKK_NOTICE_TR.law}</p>
 
           <div className="info-box">
-            <strong>Veri Barındırma Bölgesi:</strong> {notice.hostingRegion}
+            <strong>Veri Barındırma Bölgesi:</strong> {regionLabel}
           </div>
 
           <h3>Toplanan Minimum Kişisel Veriler</h3>
           <ul className="plain-list">
-            {(notice.collectedPersonalData || DEFAULT_NOTICE.collectedPersonalData).map((item) => (
+            {KVKK_NOTICE_TR.collectedPersonalData.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
 
           <h3>Toplanmayan Veriler</h3>
           <p className="text-muted">
-            {(notice.excludedPersonalData || DEFAULT_NOTICE.excludedPersonalData).join(', ')} gibi
-            gereksiz kişisel veriler kesinlikle talep edilmez.
+            {KVKK_NOTICE_TR.excludedPersonalData.join(', ')} gibi gereksiz kişisel veriler
+            kesinlikle talep edilmez.
           </p>
 
           <h3>Haklarınız ve Veri Güvenliği</h3>
           <ul className="plain-list">
-            {(notice.rights || DEFAULT_NOTICE.rights).map((item) => (
+            {KVKK_NOTICE_TR.rights.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
