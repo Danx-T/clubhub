@@ -11,11 +11,18 @@ const EMPTY_EVENT = {
   description: '',
 };
 
+function formatIsoDateTr(dateStr) {
+  if (!dateStr) return '—';
+  const parts = String(dateStr).split('-');
+  return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : dateStr;
+}
+
 export default function BoardEventsAttendancePage() {
   const { user } = useAuth();
   const clubId = user?.board_club_id;
 
   const [events, setEvents] = useState([]);
+  const [clubName, setClubName] = useState('');
   const [form, setForm] = useState(EMPTY_EVENT);
   const [attendanceModal, setAttendanceModal] = useState(null);
   const [attendanceMap, setAttendanceMap] = useState({});
@@ -34,6 +41,7 @@ export default function BoardEventsAttendancePage() {
     try {
       const data = await apiRequest('/events/board');
       setEvents(data.events || []);
+      if (data.club?.name) setClubName(data.club.name);
     } catch (err) {
       setError(err.message || 'Kulüp etkinlikleri yüklenemedi.');
     } finally {
@@ -159,7 +167,10 @@ export default function BoardEventsAttendancePage() {
   return (
     <main className="container page-content stack-lg">
       <section className="card">
-        <h2>{form.id ? 'Etkinliği Düzenle' : 'Yeni Etkinlik Oluştur'}</h2>
+        <div className="card-title-row">
+          <h2>{form.id ? 'Etkinliği Düzenle' : 'Yeni Etkinlik Oluştur'}</h2>
+          {clubName && <span className="badge">{clubName}</span>}
+        </div>
         <p className="text-muted">
           Kulüp yöneticileri doğrudan etkinlik kaydı ekleyebilir; öğrenciler anında tek tıkla kayıt
           olabilir.
@@ -272,7 +283,7 @@ export default function BoardEventsAttendancePage() {
                       <strong>{ev.title}</strong>
                     </td>
                     <td>
-                      {ev.event_date} {String(ev.event_time || '').slice(0, 5)}
+                      {formatIsoDateTr(ev.event_date)} {String(ev.event_time || '').slice(0, 5)}
                     </td>
                     <td>{ev.location}</td>
                     <td>{ev.registered_count ?? 0}</td>

@@ -14,6 +14,7 @@ export default function BoardMembershipQueuePage() {
   const clubId = user?.board_club_id;
 
   const [memberships, setMemberships] = useState([]);
+  const [clubName, setClubName] = useState('');
   const [activeTab, setActiveTab] = useState('pending');
   const [busyId, setBusyId] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -30,6 +31,7 @@ export default function BoardMembershipQueuePage() {
     try {
       const data = await apiRequest(`/memberships/club/${clubId}`);
       setMemberships(data.memberships || []);
+      if (data.club?.name) setClubName(data.club.name);
     } catch (err) {
       setError(err.message || 'Kulüp üye listesi yüklenemedi.');
     } finally {
@@ -96,7 +98,10 @@ export default function BoardMembershipQueuePage() {
     <main className="container page-content stack-lg">
       <div className="page-header" style={{ marginBottom: 0 }}>
         <div>
-          <h2>Kulüp Üye ve Başvuru Yönetimi</h2>
+          <div className="inline-item">
+            <h2>Kulüp Üye ve Başvuru Yönetimi</h2>
+            {clubName && <span className="badge">{clubName}</span>}
+          </div>
           <p className="text-muted">
             Yalnızca kendi kulübünüze gelen başvuruları onaylayın, reddedin veya aktif üyeleri
             pasife alın.

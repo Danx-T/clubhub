@@ -257,11 +257,13 @@ export default function StaffClubManagementPage() {
                           }
                         >
                           <option value="">Kullanıcı seç...</option>
-                          {users.map((u) => (
-                            <option key={u.id} value={u.id}>
-                              {u.full_name} ({u.email})
-                            </option>
-                          ))}
+                          {users
+                            .filter((u) => u.board_club_id !== club.id)
+                            .map((u) => (
+                              <option key={u.id} value={u.id}>
+                                {u.full_name} ({u.email})
+                              </option>
+                            ))}
                         </select>
                         <button
                           type="button"
