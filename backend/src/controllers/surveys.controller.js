@@ -118,7 +118,7 @@ export async function createSurvey(req, res, next) {
     }
 
     return res.status(201).json({
-      message: publishNow ? 'Survey created and published' : 'Survey draft saved',
+      message: publishNow ? 'Anket oluşturuldu ve yayınlandı.' : 'Anket taslak olarak kaydedildi.',
       survey,
     });
   } catch (err) {
@@ -136,13 +136,20 @@ export async function listBoardSurveys(req, res, next) {
       return res.status(403).json({ error: 'No club assigned to this board account' });
     }
 
-    const { data: surveys, error } = await supabaseAdmin
-      .from('surveys')
-      .select(
-        'id, club_id, title, description, is_anonymous, status, questions, published_at, created_at, updated_at'
-      )
-      .eq('club_id', req.user.board_club_id)
-      .order('created_at', { ascending: false });
+    const [{ data: surveys, error }, { data: club }] = await Promise.all([
+      supabaseAdmin
+        .from('surveys')
+        .select(
+          'id, club_id, title, description, is_anonymous, status, questions, published_at, created_at, updated_at'
+        )
+        .eq('club_id', req.user.board_club_id)
+        .order('created_at', { ascending: false }),
+      supabaseAdmin
+        .from('clubs')
+        .select('id, name')
+        .eq('id', req.user.board_club_id)
+        .maybeSingle(),
+    ]);
 
     if (error) {
       return res.status(500).json({ error: 'Failed to load surveys', details: error.message });
@@ -167,7 +174,7 @@ export async function listBoardSurveys(req, res, next) {
       response_count: countsBySurvey.get(s.id) || 0,
     }));
 
-    return res.json({ surveys: enriched });
+    return res.json({ club: club || null, surveys: enriched });
   } catch (err) {
     return next(err);
   }
@@ -298,7 +305,7 @@ export async function publishSurvey(req, res, next) {
     }
 
     return res.json({
-      message: 'Survey published successfully',
+      message: 'Anket yayınlandı.',
       survey: updated,
     });
   } catch (err) {
@@ -345,7 +352,7 @@ export async function closeSurvey(req, res, next) {
     }
 
     return res.json({
-      message: 'Survey closed successfully',
+      message: 'Anket kapatıldı.',
       survey: updated,
     });
   } catch (err) {
@@ -577,17 +584,17 @@ export function computeSurveySummary(survey, responses) {
       };
     }
 
-    // short_text (respects survey.is_anonymous strictly for KVKK)
+    // short_text (respects survey.is_anonymous strictly — also omits submitted_at for anonymous surveys to prevent timing correlation)
     const entries = [];
     for (const row of responses) {
       const val = row.answers?.[q.id];
       if (typeof val === 'string' && val.trim().length > 0) {
         entries.push({
           text: val.trim(),
-          submitted_at: row.submitted_at,
           ...(survey.is_anonymous
             ? {}
             : {
+                submitted_at: row.submitted_at,
                 respondent: row.users
                   ? { full_name: row.users.full_name, email: row.users.email }
                   : null,

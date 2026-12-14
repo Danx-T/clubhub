@@ -25,17 +25,56 @@ function DashboardHome() {
       <section className="card">
         <h2>Hoş geldiniz, {user.full_name}</h2>
         <p className="text-muted">
-          Üst menüden rolünüze uygun modüllere geçebilir, hesap ayarlarınızı ve KVKK tercihlerinizi
-          yönetebilirsiniz.
+          Rolünüze uygun kısayollardan işlemlere hemen başlayabilir veya üst menüden modüller
+          arasında geçiş yapabilirsiniz.
         </p>
-        <div className="btn-row">
-          <Link to="/clubs" className="btn btn-primary">
-            Kulüp Rehberine Git
-          </Link>
-          <Link to="/account" className="btn btn-secondary">
-            Hesap Ayarları &amp; KVKK
-          </Link>
-        </div>
+
+        {user.role === 'staff' ? (
+          <div className="btn-row">
+            <Link to="/staff/clubs" className="btn btn-primary">
+              SKS Kulüp Yönetimi
+            </Link>
+            <Link to="/reports" className="btn btn-secondary">
+              Tüm Kulüpler Raporu
+            </Link>
+            <Link to="/clubs" className="btn btn-secondary">
+              Kulüp Rehberi
+            </Link>
+            <Link to="/account" className="btn btn-secondary">
+              Hesabım &amp; KVKK
+            </Link>
+          </div>
+        ) : user.role === 'board_member' ? (
+          <div className="btn-row">
+            <Link to="/board/members" className="btn btn-primary">
+              Üye Başvuruları
+            </Link>
+            <Link to="/board/surveys" className="btn btn-primary">
+              Anket Oluştur
+            </Link>
+            <Link to="/board/events" className="btn btn-secondary">
+              Etkinlik &amp; Yoklama
+            </Link>
+            <Link to="/reports" className="btn btn-secondary">
+              Raporlar &amp; CSV
+            </Link>
+          </div>
+        ) : (
+          <div className="btn-row">
+            <Link to="/events" className="btn btn-primary">
+              Yaklaşan Etkinlikler
+            </Link>
+            <Link to="/surveys" className="btn btn-primary">
+              Aktif Anketler
+            </Link>
+            <Link to="/clubs" className="btn btn-secondary">
+              Kulüp Rehberi
+            </Link>
+            <Link to="/memberships" className="btn btn-secondary">
+              Üyeliklerim
+            </Link>
+          </div>
+        )}
       </section>
     </main>
   );

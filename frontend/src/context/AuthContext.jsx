@@ -28,6 +28,19 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     refreshUser();
+
+    const handleExpired = () => {
+      setStoredToken(null);
+      setUser(null);
+      if (window.location.pathname !== '/login') {
+        window.location.assign('/login?expired=1');
+      }
+    };
+
+    window.addEventListener('clubhub:session-expired', handleExpired);
+    return () => {
+      window.removeEventListener('clubhub:session-expired', handleExpired);
+    };
   }, [refreshUser]);
 
   const login = async ({ email, password }) => {

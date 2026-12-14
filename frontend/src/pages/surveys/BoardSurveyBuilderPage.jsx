@@ -11,7 +11,7 @@ const STATUS_META = {
 function makeQuestion(type, idx) {
   const base = { id: `q_${Date.now()}_${idx}`, type, prompt: '', required: true };
   if (type === 'mcq') {
-    return { ...base, options: ['Seçenek 1', 'Seçenek 2'] };
+    return { ...base, options: ['', ''] };
   }
   if (type === 'rating') {
     return { ...base, min: 1, max: 5 };
@@ -24,6 +24,7 @@ export default function BoardSurveyBuilderPage() {
   const clubId = user?.board_club_id;
 
   const [surveys, setSurveys] = useState([]);
+  const [clubName, setClubName] = useState('');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [isAnonymous, setIsAnonymous] = useState(true);
@@ -43,6 +44,7 @@ export default function BoardSurveyBuilderPage() {
     try {
       const data = await apiRequest('/surveys/board');
       setSurveys(data.surveys || []);
+      if (data.club?.name) setClubName(data.club.name);
     } catch (err) {
       setError(err.message || 'Anketler yüklenemedi.');
     } finally {
@@ -80,9 +82,7 @@ export default function BoardSurveyBuilderPage() {
   const addMcqOption = (qIndex) => {
     setQuestions((prev) =>
       prev.map((q, i) =>
-        i === qIndex
-          ? { ...q, options: [...(q.options || []), `Seçenek ${(q.options?.length || 0) + 1}`] }
-          : q
+        i === qIndex ? { ...q, options: [...(q.options || []), ''] } : q
       )
     );
   };
@@ -134,6 +134,7 @@ export default function BoardSurveyBuilderPage() {
       );
       setTitle('');
       setDescription('');
+      setIsAnonymous(true);
       setQuestions([makeQuestion('mcq', 1)]);
       await loadSurveys();
     } catch (err) {
@@ -191,7 +192,10 @@ export default function BoardSurveyBuilderPage() {
   return (
     <main className="container page-content stack-lg">
       <section className="card">
-        <h2>Yeni Anket Oluştur</h2>
+        <div className="card-title-row">
+          <h2>Yeni Anket Oluştur</h2>
+          {clubName && <span className="badge">{clubName}</span>}
+        </div>
         <p className="text-muted">
           Çoktan seçmeli, 1–5 puanlama ve kısa metin soruları ekleyerek 5 dakikanın altında anket
           yayınlayın.

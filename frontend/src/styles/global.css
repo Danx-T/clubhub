@@ -78,9 +78,10 @@ a:hover {
 .nav-link {
   color: #e2e8f0;
   font-weight: 500;
-  font-size: 0.92rem;
-  padding: 0.35rem 0.65rem;
+  font-size: 0.86rem;
+  padding: 0.32rem 0.52rem;
   border-radius: 6px;
+  white-space: nowrap;
 }
 
 .nav-link:hover,
@@ -206,6 +207,7 @@ a:hover {
   border-radius: 8px;
   font-size: 0.94rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
@@ -402,8 +404,8 @@ a:hover {
 .nav-links {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.3rem;
+  flex-wrap: nowrap;
+  gap: 0.2rem;
 }
 
 .nav-user {
@@ -621,7 +623,8 @@ a:hover {
 }
 
 .inline-assign select {
-  min-width: 170px;
+  min-width: 140px;
+  max-width: 210px;
   padding: 0.36rem 0.5rem;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -809,6 +812,20 @@ a:hover {
 
   .inline-assign select {
     min-width: 0;
+    max-width: 100%;
     width: 100%;
   }
+
+  .modal-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+  }
+}
+
+.row-selected {
+  background: #eff6ff;
 }
