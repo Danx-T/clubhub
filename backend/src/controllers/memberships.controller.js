@@ -82,7 +82,7 @@ export async function applyToClub(req, res, next) {
         }
 
         return res.status(201).json({
-          message: `Application re-submitted to ${club.name}`,
+          message: `${club.name} için başvurunuz yeniden iletildi.`,
           membership: reapplied,
         });
       }
@@ -110,7 +110,7 @@ export async function applyToClub(req, res, next) {
     }
 
     return res.status(201).json({
-      message: `Application submitted to ${club.name}`,
+      message: `${club.name} için üyelik başvurunuz alındı.`,
       membership,
     });
   } catch (err) {
@@ -163,12 +163,15 @@ export async function listClubMemberships(req, res, next) {
       query = query.eq('status', statusFilter);
     }
 
-    const { data, error } = await query;
+    const [{ data, error }, { data: club }] = await Promise.all([
+      query,
+      supabaseAdmin.from('clubs').select('id, name').eq('id', clubId).maybeSingle(),
+    ]);
     if (error) {
       return res.status(500).json({ error: 'Failed to load club members', details: error.message });
     }
 
-    return res.json({ memberships: data || [] });
+    return res.json({ club: club || null, memberships: data || [] });
   } catch (err) {
     return next(err);
   }
@@ -236,7 +239,10 @@ export async function reviewMembership(req, res, next) {
     }
 
     return res.json({
-      message: decision === 'approve' ? 'Membership approved' : 'Membership rejected',
+      message:
+        decision === 'approve'
+          ? 'Üyelik başvurusu onaylandı.'
+          : 'Üyelik başvurusu reddedildi.',
       membership: updated,
     });
   } catch (err) {
@@ -294,7 +300,7 @@ export async function deactivateMembership(req, res, next) {
     }
 
     return res.json({
-      message: 'Member deactivated successfully',
+      message: 'Üye pasife alındı.',
       membership: updated,
     });
   } catch (err) {

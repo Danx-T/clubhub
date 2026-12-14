@@ -71,7 +71,18 @@ export async function listEvents(req, res, next) {
       return res.status(500).json({ error: 'Failed to load events', details: error.message });
     }
 
-    const eventIds = (events || []).map((e) => e.id);
+    const searchQ = typeof req.query.q === 'string' ? req.query.q.trim().toLowerCase() : '';
+    const filteredEvents = searchQ
+      ? (events || []).filter(
+          (ev) =>
+            ev.title.toLowerCase().includes(searchQ) ||
+            (ev.location || '').toLowerCase().includes(searchQ) ||
+            (ev.description || '').toLowerCase().includes(searchQ) ||
+            (ev.clubs?.name || '').toLowerCase().includes(searchQ)
+        )
+      : events || [];
+
+    const eventIds = filteredEvents.map((e) => e.id);
     const regCountByEvent = new Map();
     const myRegByEvent = new Map();
 
@@ -95,7 +106,7 @@ export async function listEvents(req, res, next) {
       }
     }
 
-    const enriched = (events || []).map((ev) => ({
+    const enriched = filteredEvents.map((ev) => ({
       ...ev,
       registered_count: regCountByEvent.get(ev.id) || 0,
       my_registration: myRegByEvent.get(ev.id) || null,
@@ -117,12 +128,19 @@ export async function listBoardEvents(req, res, next) {
       return res.status(403).json({ error: 'No club assigned to this board account' });
     }
 
-    const { data: events, error } = await supabaseAdmin
-      .from('events')
-      .select('id, club_id, title, event_date, event_time, location, description, created_at, updated_at')
-      .eq('club_id', req.user.board_club_id)
-      .order('event_date', { ascending: false })
-      .order('event_time', { ascending: false });
+    const [{ data: events, error }, { data: club }] = await Promise.all([
+      supabaseAdmin
+        .from('events')
+        .select('id, club_id, title, event_date, event_time, location, description, created_at, updated_at')
+        .eq('club_id', req.user.board_club_id)
+        .order('event_date', { ascending: false })
+        .order('event_time', { ascending: false }),
+      supabaseAdmin
+        .from('clubs')
+        .select('id, name')
+        .eq('id', req.user.board_club_id)
+        .maybeSingle(),
+    ]);
 
     if (error) {
       return res.status(500).json({ error: 'Failed to load club events', details: error.message });
@@ -155,7 +173,7 @@ export async function listBoardEvents(req, res, next) {
       };
     });
 
-    return res.json({ events: enriched });
+    return res.json({ club: club || null, events: enriched });
   } catch (err) {
     return next(err);
   }
@@ -192,7 +210,7 @@ export async function createEvent(req, res, next) {
     }
 
     return res.status(201).json({
-      message: 'Event created successfully',
+      message: 'Yeni etkinlik oluşturuldu.',
       event: { ...event, registered_count: 0, attended_count: 0 },
     });
   } catch (err) {
@@ -303,7 +321,7 @@ export async function registerForEvent(req, res, next) {
 
       const registeredCount = await getLiveRegisteredCount(eventId);
       return res.status(201).json({
-        message: `Registered for ${event.title}`,
+        message: `"${event.title}" etkinliğine kaydınız alındı.`,
         registration: reactivated,
         registered_count: registeredCount,
       });
@@ -329,7 +347,7 @@ export async function registerForEvent(req, res, next) {
 
     const registeredCount = await getLiveRegisteredCount(eventId);
     return res.status(201).json({
-      message: `Registered for ${event.title}`,
+      message: `"${event.title}" etkinliğine kaydınız alındı.`,
       registration: created,
       registered_count: registeredCount,
     });
@@ -372,7 +390,7 @@ export async function cancelEventRegistration(req, res, next) {
 
     const registeredCount = await getLiveRegisteredCount(eventId);
     return res.json({
-      message: 'Event registration cancelled',
+      message: 'Etkinlik kaydınız iptal edildi.',
       registration: updated,
       registered_count: registeredCount,
     });
@@ -532,7 +550,7 @@ export async function saveEventAttendance(req, res, next) {
     const attendedCount = (finalRows || []).filter((r) => r.attended).length;
 
     return res.json({
-      message: 'Attendance checklist saved successfully',
+      message: 'Yoklama listesi kaydedildi.',
       updated_count: updatedCount,
       summary: {
         registered_count: registeredCount,
