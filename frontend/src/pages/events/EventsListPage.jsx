@@ -2,8 +2,15 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { apiRequest } from '../../services/api.js';
 
+function formatIsoDateTr(dateStr) {
+  if (!dateStr) return '—';
+  const parts = String(dateStr).split('-');
+  return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : dateStr;
+}
+
 export default function EventsListPage() {
   const [events, setEvents] = useState([]);
+  const [search, setSearch] = useState('');
   const [busyId, setBusyId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -76,6 +83,16 @@ export default function EventsListPage() {
     }
   };
 
+  const filteredEvents = events.filter((ev) => {
+    const q = search.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      ev.title.toLowerCase().includes(q) ||
+      (ev.location || '').toLowerCase().includes(q) ||
+      (ev.clubs?.name || '').toLowerCase().includes(q)
+    );
+  });
+
   return (
     <main className="container page-content">
       <div className="page-header">
@@ -85,9 +102,21 @@ export default function EventsListPage() {
             Kulüp etkinliklerine tek tıkla kayıt olun veya kaydınızı anında iptal edin.
           </p>
         </div>
-        <Link to="/my-registrations" className="btn btn-secondary">
-          Kayıtlarım
-        </Link>
+        <div className="inline-item">
+          <input
+            id="event-search"
+            name="eventSearch"
+            type="search"
+            className="search-input"
+            aria-label="Etkinlik veya kulüp ara"
+            placeholder="Etkinlik veya kulüp ara..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <Link to="/my-registrations" className="btn btn-secondary">
+            Kayıtlarım
+          </Link>
+        </div>
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}
@@ -95,11 +124,15 @@ export default function EventsListPage() {
 
       {loading ? (
         <div className="card">Etkinlikler yükleniyor...</div>
-      ) : events.length === 0 ? (
-        <div className="card text-muted">Henüz planlanmış kulüp etkinliği bulunmuyor.</div>
+      ) : error ? null : filteredEvents.length === 0 ? (
+        <div className="card text-muted">
+          {search.trim()
+            ? 'Aramanıza uygun etkinlik bulunamadı.'
+            : 'Henüz planlanmış kulüp etkinliği bulunmuyor.'}
+        </div>
       ) : (
         <div className="card-grid" style={{ marginTop: '1rem' }}>
-          {events.map((ev) => {
+          {filteredEvents.map((ev) => {
             const isRegistered = ev.my_registration?.status === 'registered';
             return (
               <article key={ev.id} className="card club-card">
@@ -111,7 +144,7 @@ export default function EventsListPage() {
 
                   <h3 style={{ marginTop: '0.55rem' }}>{ev.title}</h3>
                   <p className="text-muted" style={{ marginTop: '0.35rem', fontSize: '0.88rem' }}>
-                    <strong>Tarih:</strong> {ev.event_date} •{' '}
+                    <strong>Tarih:</strong> {formatIsoDateTr(ev.event_date)} •{' '}
                     <strong>Saat:</strong> {String(ev.event_time || '').slice(0, 5)}
                     <br />
                     <strong>Yer:</strong> {ev.location}

@@ -36,6 +36,11 @@ export async function apiRequest(path, { method = 'GET', body, headers = {} } = 
   const data = contentType.includes('application/json') ? await response.json() : await response.text();
 
   if (!response.ok) {
+    if (response.status === 401 && token && !path.startsWith('/auth/login')) {
+      setStoredToken(null);
+      window.dispatchEvent(new CustomEvent('clubhub:session-expired'));
+    }
+
     const message =
       typeof data === 'object' && data?.error
         ? data.error

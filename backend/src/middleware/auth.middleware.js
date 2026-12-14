@@ -28,7 +28,10 @@ export async function requireAuth(req, res, next) {
 
     const { data: authData, error: authError } = await supabase.auth.getUser(token);
     if (authError || !authData?.user) {
-      return res.status(401).json({ error: 'Invalid or expired session token' });
+      return res.status(401).json({
+        code: 'TOKEN_EXPIRED',
+        error: 'Oturum süreniz doldu veya geçersiz, lütfen tekrar giriş yapın.',
+      });
     }
 
     const { data: profile, error: profileError } = await supabaseAdmin

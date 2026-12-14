@@ -11,7 +11,7 @@ const ROLE_LABELS = {
 function getNavItems(role) {
   if (role === 'staff') {
     return [
-      { to: '/clubs', label: 'Kulüp Rehberi' },
+      { to: '/clubs', label: 'Kulüpler' },
       { to: '/staff/clubs', label: 'SKS Yönetimi' },
       { to: '/reports', label: 'Raporlar' },
       { to: '/account', label: 'Hesabım' },
@@ -23,9 +23,9 @@ function getNavItems(role) {
       { to: '/clubs', label: 'Kulüpler' },
       { to: '/events', label: 'Etkinlikler' },
       { to: '/surveys', label: 'Anketler' },
-      { to: '/board/members', label: 'Üye Yönetimi' },
-      { to: '/board/surveys', label: 'Anket Yönetimi' },
-      { to: '/board/events', label: 'Etkinlik Yönetimi' },
+      { to: '/board/members', label: 'Üyeler' },
+      { to: '/board/surveys', label: 'Anket Yön.' },
+      { to: '/board/events', label: 'Etkinlik Yön.' },
       { to: '/reports', label: 'Raporlar' },
       { to: '/account', label: 'Hesabım' },
     ];

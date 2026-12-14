@@ -2,6 +2,18 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { apiRequest, downloadAuthenticatedFile } from '../../services/api.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 
+const SURVEY_STATUS_META = {
+  draft: { label: 'Taslak', className: 'badge badge-muted' },
+  published: { label: 'Yayında', className: 'badge badge-success' },
+  closed: { label: 'Kapalı', className: 'badge badge-warning' },
+};
+
+function formatIsoDateTr(dateStr) {
+  if (!dateStr) return '—';
+  const parts = String(dateStr).split('-');
+  return parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : dateStr;
+}
+
 export default function SummaryReportsPage() {
   const { user } = useAuth();
   const isStaff = user?.role === 'staff';
@@ -12,6 +24,7 @@ export default function SummaryReportsPage() {
   const [downloading, setDownloading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
 
   const loadBoardReport = useCallback(async () => {
     setLoading(true);
@@ -66,6 +79,7 @@ export default function SummaryReportsPage() {
 
   const handleDownloadCsv = async (clubId = null, status = 'active') => {
     setError('');
+    setSuccess('');
     setDownloading(true);
     try {
       const params = new URLSearchParams();
@@ -75,6 +89,7 @@ export default function SummaryReportsPage() {
         `/reports/members/csv?${params.toString()}`,
         'clubhub-uyeler.csv'
       );
+      setSuccess('Üye listesi Excel uyumlu (UTF-8 BOM) CSV dosyası olarak indirildi.');
     } catch (err) {
       setError(err.message || 'CSV dosyası indirilemedi.');
     } finally {
@@ -124,6 +139,7 @@ export default function SummaryReportsPage() {
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}
+      {success && <div className="alert alert-success">{success}</div>}
 
       {loading ? (
         <div className="card">Rapor verileri hesaplanıyor...</div>
@@ -147,8 +163,10 @@ export default function SummaryReportsPage() {
                   </strong>
                 </div>
                 <div className="card kpi-card">
-                  <span className="kpi-label">Toplam Anket Yanıtı</span>
-                  <strong className="kpi-value">{overview.totals.survey_responses}</strong>
+                  <span className="kpi-label">Anket / Yanıt</span>
+                  <strong className="kpi-value">
+                    {overview.totals.survey_count} / {overview.totals.survey_responses}
+                  </strong>
                 </div>
               </div>
 
@@ -162,14 +180,18 @@ export default function SummaryReportsPage() {
                         <th>Aktif Üye</th>
                         <th>Bekleyen</th>
                         <th>Etkinlik</th>
-                        <th>Katılım Oranı</th>
-                        <th>Anket Yanıtı</th>
+                        <th>Katılım</th>
+                        <th>Anket</th>
+                        <th>Yanıt</th>
                         <th>İşlem</th>
                       </tr>
                     </thead>
                     <tbody>
                       {overview.clubs.map((c) => (
-                        <tr key={c.club_id}>
+                        <tr
+                          key={c.club_id}
+                          className={selectedClubId === c.club_id ? 'row-selected' : ''}
+                        >
                           <td>
                             <strong>{c.club_name}</strong>
                           </td>
@@ -177,6 +199,7 @@ export default function SummaryReportsPage() {
                           <td>{c.pending_applications}</td>
                           <td>{c.event_count}</td>
                           <td>%{c.attendance_rate}</td>
+                          <td>{c.survey_count}</td>
                           <td>{c.survey_responses}</td>
                           <td>
                             <div className="inline-item">
@@ -258,7 +281,7 @@ export default function SummaryReportsPage() {
                             <td>
                               <strong>{ev.title}</strong>
                             </td>
-                            <td>{ev.event_date}</td>
+                            <td>{formatIsoDateTr(ev.event_date)}</td>
                             <td>{ev.location}</td>
                             <td>{ev.registered_count}</td>
                             <td>{ev.attended_count}</td>
@@ -290,19 +313,25 @@ export default function SummaryReportsPage() {
                         </tr>
                       </thead>
                       <tbody>
-                        {clubReport.surveys.map((sv) => (
-                          <tr key={sv.id}>
-                            <td>
-                              <strong>{sv.title}</strong>
-                            </td>
-                            <td>{sv.is_anonymous ? 'Anonim' : 'Kimlikli'}</td>
-                            <td>
-                              <span className="badge">{sv.status}</span>
-                            </td>
-                            <td>{sv.response_count}</td>
-                            <td>{sv.average_rating !== null ? `${sv.average_rating} / 5` : '—'}</td>
-                          </tr>
-                        ))}
+                        {clubReport.surveys.map((sv) => {
+                          const meta = SURVEY_STATUS_META[sv.status] || {
+                            label: sv.status,
+                            className: 'badge',
+                          };
+                          return (
+                            <tr key={sv.id}>
+                              <td>
+                                <strong>{sv.title}</strong>
+                              </td>
+                              <td>{sv.is_anonymous ? 'Anonim' : 'Kimlikli'}</td>
+                              <td>
+                                <span className={meta.className}>{meta.label}</span>
+                              </td>
+                              <td>{sv.response_count}</td>
+                              <td>{sv.average_rating !== null ? `${sv.average_rating} / 5` : '—'}</td>
+                            </tr>
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>
