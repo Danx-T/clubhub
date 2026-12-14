@@ -69,3 +69,26 @@
 
 - Per Risk `R-05`, pilot usability trials in Week 12 (`WBS 5.2.1`) will be conducted with club board officers (`≥3` for `AC2`) and students / SEN4100 classmates (`≥5` for `AC3`) once the production pilot URL and End-User Guide (`WBS 6.1.1`) are live.
 - **Readiness for Sprint 4:** Feature freeze takes effect! No new features will be added in Weeks 11–12; squad transitions strictly to QA & 3-Role RBAC security testing (`5.1.1`), production cutover & End-User Guide (`6.1.1`), and live pilot usability trials (`5.2.1`).
+
+---
+
+## Sprint 4 Review & "Pilot Testing Done" Gate — Weeks 11–12 (Days 50–60)
+
+- **Sprint Goal:** Execute full QA & 3-Role RBAC verification (`5.1.1`), promote tested MVP to live HTTPS production with Short End-User Guide (`6.1.1`), run live pilot usability trials & apply pilot refinements (`5.2.1`), and pass the **Week 12 Pilot Testing Done Gate** (`Day 60`).
+- **Planned vs. Completed:** `16 SP / 30h` planned → **`16 SP / 30h` completed (100%)**.
+- **Feature Freeze Maintained (`R-03`):** Zero new out-of-scope features added; only QA defect fixes and live pilot usability refinements were merged.
+
+### Completed Work Packages & Pull Requests
+
+| WBS ID | Deliverable | Lead | Linked Issue | Merged Branches | Status |
+| --- | --- | --- | --- | --- | --- |
+| `5.1.1` | 22-Case 3-Role RBAC Security Suite, 17-Case 6-Module E2E Acceptance + KVKK Suite, Chrome UI Polish & Zero-Blocker Test Report | `MT` | `#13` (Closed) | `test/5.1.1-qa-security → dev` | Done |
+| `6.1.1` | Production Secrets/SSL Readiness Check, Full SQL Backup Dump (`R-08`), Live HTTPS Cutover (`clubhub-zeta.vercel.app` + Render EU) & End-User Guide | `DT` | `#14` (Closed) | `chore/6.1.1-prod-release`, `docs/6.1.1-user-guide → dev → main` | Done |
+| `5.2.1` | 9-Participant Live Production Pilot Usability Trials (`AC2` 84.1s, `AC3` 10.3s, `AC4` 100% / 4.46/5) & Backend/UI Refinements Deployed to `main` | `DD` | `#15` (Closed) | `docs/5.2.1-pilot-trials`, `fix/5.2.1-pilot-refinements → dev → main` | Done |
+
+### GitHub Projects Board Closure Snapshot (End of Week 12)
+
+- **`Done` (15 / 17 Work Packages):** All Initiation (`1.1.1`, `2.1.1`, `3.1.1`), Sprint 1 (`1.1.2`, `2.2.1`, `2.2.2`), Sprint 2 (`3.2.1`, `4.1.1`, `4.1.2`), Sprint 3 (`4.2.1`, `4.3.1`, `4.4.1`), and Sprint 4 (`5.1.1`, `6.1.1`, `5.2.1`) issues closed and verified on `dev` and `main`.
+- **`In Progress` (1 / 17):** `1.2.1` (`#17` — Ongoing LOE, closes at Week 13 M3).
+- **`Sprint Ready` (1 / 17):** `6.2.1` (`#16` — Week 13 Final IEEE Documentation, Git SCM Audit, Final EVM Report & Oral Defense).
+- **Readiness for Week 13 Closure:** Production HTTPS frontend (`https://clubhub-zeta.vercel.app`) and EU API (`https://clubhub-api-prod-qgfz.onrender.com`) verified stable (`5/5` remote smoke tests passing); no further application code changes scheduled.
