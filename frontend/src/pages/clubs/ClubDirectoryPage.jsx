@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { apiRequest } from '../../services/api.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 
@@ -133,6 +134,8 @@ export default function ClubDirectoryPage() {
       ) : (
         <div className="card-grid" style={{ marginTop: '1rem' }}>
           {filtered.map((club) => {
+            const isOwnBoardClub =
+              user?.role === 'board_member' && user?.board_club_id === club.id;
             const mem = myMemberships[club.id];
             const statusMeta = mem ? STATUS_META[mem.status] : null;
             const isBlocked = mem && (mem.status === 'pending' || mem.status === 'active');
@@ -142,7 +145,11 @@ export default function ClubDirectoryPage() {
                 <div>
                   <div className="card-title-row">
                     <h3>{club.name}</h3>
-                    {statusMeta && <span className={statusMeta.className}>{statusMeta.label}</span>}
+                    {isOwnBoardClub ? (
+                      <span className="badge">Yönettiğiniz Kulüp</span>
+                    ) : (
+                      statusMeta && <span className={statusMeta.className}>{statusMeta.label}</span>
+                    )}
                   </div>
                   <p className="text-muted" style={{ marginTop: '0.4rem' }}>
                     {club.description}
@@ -160,23 +167,29 @@ export default function ClubDirectoryPage() {
                 </div>
 
                 <div className="club-card-footer">
-                  {canApply && (
-                    <button
-                      type="button"
-                      className="btn btn-primary btn-full"
-                      disabled={isBlocked || applyingId === club.id}
-                      onClick={() => handleApply(club.id)}
-                    >
-                      {applyingId === club.id
-                        ? 'Başvuruluyor...'
-                        : mem?.status === 'active'
-                          ? 'Aktif Üyesiniz'
-                          : mem?.status === 'pending'
-                            ? 'Başvuru Beklemede'
-                            : mem
-                              ? 'Tekrar Başvur'
-                              : 'Kulübe Başvur'}
-                    </button>
+                  {isOwnBoardClub ? (
+                    <Link to="/board/members" className="btn btn-primary btn-full">
+                      Kulüp Üyelerini Yönet
+                    </Link>
+                  ) : (
+                    canApply && (
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-full"
+                        disabled={isBlocked || applyingId === club.id}
+                        onClick={() => handleApply(club.id)}
+                      >
+                        {applyingId === club.id
+                          ? 'Başvuruluyor...'
+                          : mem?.status === 'active'
+                            ? 'Aktif Üyesiniz'
+                            : mem?.status === 'pending'
+                              ? 'Başvuru Beklemede'
+                              : mem
+                                ? 'Tekrar Başvur'
+                                : 'Kulübe Başvur'}
+                      </button>
+                    )
                   )}
 
                   <button

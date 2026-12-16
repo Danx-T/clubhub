@@ -32,6 +32,12 @@ export async function applyToClub(req, res, next) {
       return res.status(400).json({ error: 'Valid club_id is required' });
     }
 
+    if (req.user.role === 'board_member' && req.user.board_club_id === clubId) {
+      return res.status(400).json({
+        error: 'Yöneticisi olduğunuz kulübe üyelik başvurusu yapamazsınız.',
+      });
+    }
+
     const { data: club } = await supabaseAdmin
       .from('clubs')
       .select('id, name, is_active')

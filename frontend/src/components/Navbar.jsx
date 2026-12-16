@@ -59,7 +59,20 @@ export default function Navbar() {
     <header className="app-header">
       <div className="container header-inner">
         <Link to="/" className="brand-link" onClick={() => setMenuOpen(false)}>
-          <h1>ClubHub</h1>
+          <span className="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M16.5 8.5A6 6 0 1 0 16.5 15.5"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+              />
+              <circle cx="17.5" cy="12" r="2.2" fill="#93c5fd" />
+            </svg>
+          </span>
+          <span className="brand-text">
+            <h1>ClubHub</h1>
+          </span>
         </Link>
 
         {!user ? (
@@ -98,7 +111,9 @@ export default function Navbar() {
               </div>
 
               <div className="nav-user">
-                <span className="role-pill">{ROLE_LABELS[user.role] || user.role}</span>
+                <span className={`role-pill role-pill-${user.role}`}>
+                  {ROLE_LABELS[user.role] || user.role}
+                </span>
                 <button type="button" className="btn-nav-logout" onClick={handleLogout}>
                   Çıkış
                 </button>
