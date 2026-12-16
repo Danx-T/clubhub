@@ -192,7 +192,7 @@ export default function BoardEventsAttendancePage() {
             />
           </label>
 
-          <div className="profile-grid" style={{ marginTop: 0 }}>
+          <div className="form-row-3">
             <label className="form-field">
               <span>Tarih</span>
               <input

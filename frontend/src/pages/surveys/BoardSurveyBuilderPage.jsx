@@ -294,18 +294,13 @@ export default function BoardSurveyBuilderPage() {
                 {q.type === 'mcq' && (
                   <div className="stack-xs">
                     {(q.options || []).map((opt, oIdx) => (
-                      <div key={oIdx} className="inline-assign">
+                      <div key={oIdx} className="option-input-row">
                         <input
                           type="text"
+                          className="input-inline"
                           value={opt}
                           onChange={(e) => updateMcqOption(qIdx, oIdx, e.target.value)}
                           placeholder={`Seçenek ${oIdx + 1}`}
-                          style={{
-                            flex: 1,
-                            padding: '0.45rem 0.65rem',
-                            border: '1px solid var(--border)',
-                            borderRadius: '6px',
-                          }}
                         />
                         {q.options.length > 2 && (
                           <button

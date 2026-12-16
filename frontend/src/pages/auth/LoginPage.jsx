@@ -33,8 +33,15 @@ export default function LoginPage() {
   return (
     <div className="auth-wrapper">
       <div className="card auth-card">
-        <h2>ClubHub Giriş</h2>
-        <p className="text-muted">E-posta ve şifrenizle platforma giriş yapın.</p>
+        <div className="auth-header">
+          <span className="auth-logo-badge" aria-hidden="true">
+            C
+          </span>
+          <div>
+            <h2>ClubHub Giriş</h2>
+            <p className="text-muted">E-posta ve şifrenizle platforma giriş yapın.</p>
+          </div>
+        </div>
 
         {error && <div className="alert alert-error">{error}</div>}
 
