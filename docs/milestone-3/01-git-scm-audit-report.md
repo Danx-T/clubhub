@@ -8,10 +8,11 @@
 | **WBS Work Package** | `6.2.1` — Final Project Documentation (IEEE Format) & Team Oral Defense (Milestone 3) |
 | **Cross-Referenced WBS** | `1.2.1` — Ongoing Sprint Governance, CCB Change Control, Git SCM Audit & EVM Tracking |
 | **Audit Author** | Muhammed Taha ŞEN (`MT`, Lead Developer & Release Engineer) |
-| **Repository URL** | https://github.com/Danx-T/software_pm |
-| **Scrum Board URL** | https://github.com/users/Danx-T/projects/2 (`ClubHub — SEN4100 Scrum Board`) |
+| **Repository URL** | https://github.com/Danx-T/clubhub *(renamed cleanly from `software_pm`; GitHub auto-redirects legacy URLs)* |
+| **Scrum Board URL** | https://github.com/users/Danx-T/projects/2 (`ClubHub — SEN4100 Scrum Board`, **Public**, `17/17 Done`) |
+| **Release & Tag** | **`v1.0`** — https://github.com/Danx-T/clubhub/releases/tag/v1.0 (with structured Release Notes & Known Limitations) |
 | **Audit Date** | 2026-12-16 (Final `v1.0` Milestone 3 Closure Audit) |
-| **Audit Verdict** | **PASS — 100% Compliant (Zero Secrets Leaked, 46/46 CI Green, 17/17 WBS Done, `v1.0` Tagged)** |
+| **Audit Verdict** | **PASS — 100% Compliant (Protected `main`/`dev`, Zero Secrets, `50/50` CI Green, `17/17` WBS Done, FCA & PCA Passed)** |
 
 ---
 
@@ -22,10 +23,10 @@ This Configuration Management (SCM) Audit verifies that all source code, SQL dat
 The audit inspects six dimensions directly against live Git history and GitHub API metadata:
 1. Branching strategy and promotion discipline (`topic → dev → main → v1.0`).
 2. Contributor balance and commit-to-WBS traceability across all 3 squad members.
-3. Pull Request (PR) review and merge history (`#18`–`#40`).
-4. GitHub Issues & GitHub Projects Scrum board synchronization (`#1`–`#17`).
-5. Continuous Integration (GitHub Actions) build stability (`46/46` runs).
-6. Repository security, secret hygiene (`.env` exclusion), and zero-PII database backup verification.
+3. Pull Request (PR) review and merge history (`#18`–`#42`).
+4. GitHub Issues & GitHub Projects Scrum board synchronization (`#1`–`#17` closed + `#43`–`#45` `tech-debt` backlog).
+5. Continuous Integration (GitHub Actions) build stability (`50/50` runs) & active Branch Protection (`main` + `dev`).
+6. Formal Configuration Audits (**FCA** — Functional Configuration Audit & **PCA** — Physical Configuration Audit) and secret hygiene.
 
 ---
 
@@ -58,7 +59,40 @@ dev   ◄── Continuous Integration & Staging Branch (All WBS PRs target dev)
   - `feat/4.2.1-survey-engine`, `feat/4.3.1-events-attendance`, `feat/4.4.1-reports-csv`
   - `test/5.1.1-qa-security`, `chore/6.1.1-prod-release`, `docs/6.1.1-user-guide`
   - `docs/5.2.1-pilot-trials`, `fix/5.2.1-pilot-refinements`, `docs/6.2.1-m3-closure` *(active)*
-- **Release Tag:** **`v1.0`** (`ClubHub v1.0 — SEN4100 Final Release (M3)`, annotated tag pushed on `main` following Commit `#56` and PR `#40`).
+- **Release Tag & GitHub Release:** **`v1.0`** (`ClubHub v1.0 — SEN4100 Final Release (M3)`, annotated tag pushed on `main` following Commit `#56` and PR `#40`, published with structured Release Notes & Known Limitations).
+- **Verified Active Branch Protection (`main` & `dev`):** Both long-lived branches enforce `pr_required: true`, required CI checks (`Backend Install & Syntax Check`, `Frontend Install & Production Build`), `allow_force_pushes: false`, and `allow_deletions: false`.
+
+### Actual Git Branch Tree Excerpt (`git log --graph --oneline --decorate`)
+
+```text
+*   9c7d883 (HEAD -> main, origin/main) Merge pull request #42 from Danx-T/dev
+|\
+| *   66e080d Merge pull request #41 from Danx-T/fix/v1.0.1-audit-polish
+| |\
+| | * 9e32a0a fix backup utf-8 encoding, broken doc links, readme and v1.0 polish
+| |/
+|/|
+* | 926dd2d (tag: v1.0) Merge pull request #40 from Danx-T/dev
+|\|
+| *   83dbd91 (origin/dev) Merge pull request #39 from Danx-T/docs/6.2.1-m3-closure
+| |\
+| | * c75448c verify final acceptance checklist and tag v1.0 release
+| | * b34d6e0 add final oral defense slides and demo walkthrough
+| | * 0e889e9 consolidate final ieee project documentation for m3
+| | * 78924f6 finalize evm performance report and ccb change log
+| | * 8fd8ec4 add git scm audit report and local demo fallback guide
+| |/
+| *   f25ba91 Merge pull request #38 from Danx-T/docs/1.2.1-governance
+| |\
+| | * 77ef68d update sprint 4 review, board closure and evm snapshot
+| |/
+* | 1785300 Merge pull request #37 from Danx-T/dev
+|\|
+| *   b97f076 Merge pull request #36 from Danx-T/fix/5.2.1-pilot-refinements
+| *   263247b Merge pull request #35 from Danx-T/docs/5.2.1-pilot-trials
+| *   b5bb9fc Merge pull request #34 from Danx-T/docs/6.1.1-user-guide
+* | 11a2885 Merge pull request #33 from Danx-T/dev
+```
 
 ---
 
@@ -87,9 +121,9 @@ All commits use verified Git author/committer identities mapped to the three Hal
 
 ---
 
-## 4. Complete Pull Request Audit Trail (`#18`–`#40`)
+## 4. Complete Pull Request Audit Trail (`#18`–`#42`)
 
-Every feature, documentation baseline, QA pass, pilot refinement, and production cutover was integrated via tracked GitHub Pull Requests (`23/23 MERGED`, `0` unreviewed direct pushes to `main` post-setup):
+Every feature, documentation baseline, QA pass, pilot refinement, production cutover, and post-audit polish was integrated via tracked GitHub Pull Requests (`25/25 MERGED`, `0` unreviewed direct pushes to `main` post-setup):
 
 | PR # | Source Branch (`head`) | Target (`base`) | State | Merged At (UTC) | Scope / WBS |
 | :---: | --- | :---: | :---: | --- | --- |
@@ -116,6 +150,8 @@ Every feature, documentation baseline, QA pass, pilot refinement, and production
 | `#38` | `docs/1.2.1-governance` | `dev` | `MERGED` | `2026-12-14 15:57` | `1.2.1` — Sprint 4 Review, Board Closure & Gate 5 EVM |
 | `#39` | `docs/6.2.1-m3-closure` | `dev` | `MERGED` | `2026-12-16 13:42` | `6.2.1` — M3 IEEE Docs, SCM Audit, EVM, Defense Deck & Checklist |
 | `#40` | `dev` | `main` | `MERGED` | `2026-12-16 13:45` | **Production Release `v1.0`** — Final Milestone 3 Closure Merge |
+| `#41` | `fix/v1.0.1-audit-polish` | `dev` | `MERGED` | `2026-12-16 14:43` | **PCA Audit Polish** — Clean UTF-8 SQL backup, relative links, README `v1.0`, `1.0.0` version bump |
+| `#42` | `dev` | `main` | `MERGED` | `2026-12-16 14:58` | **Production Sync (`1.0.0`)** — Promotes PCA audit fixes to live Vercel/Render |
 
 ---
 
@@ -155,27 +191,31 @@ All 17 WBS work packages defined in Milestone 2 (`docs/milestone-2/01-wbs-and-di
   1. `backend-check` (`ubuntu-latest`, Node.js 20): Clean install (`npm ci`) + syntax verification (`node --check`) on core server, Express app, Supabase config, and health route modules.
   2. `frontend-build` (`ubuntu-latest`, Node.js 20): Clean install (`npm ci`) + full Vite production bundle build (`npm run build`).
 - **Live Run Metrics (`gh run list --limit 100`):**
-  - **Total Workflow Runs:** **46**
-  - **Succeeded:** **46 (`100%`)**
+  - **Total Workflow Runs:** **50**
+  - **Succeeded:** **50 (`100%`)**
   - **Failed / Cancelled:** **0 (`0%`)**
-  - **Latest Verified Run on `dev`:** Run `#49810899126` (`2026-12-16T13:44:00Z`, `success`)
-  - **Latest Verified Run on `main`:** Run `#49811119929` (`2026-12-16T13:45:08Z`, `success`)
+  - **Latest Verified Run on `dev`:** Run `#49823245925` (`2026-12-16T14:43:51Z`, `success`)
+  - **Latest Verified Run on `main`:** Run `#49826486205` (`2026-12-16T14:58:59Z`, `success`)
 
 ---
 
-## 7. Security, Secrets & SCM Governance Hygiene Audit
+## 7. Formal Configuration Audits (`FCA` & `PCA`) and Security Hygiene
 
-| Control Check | Verification Command / Evidence | Result |
+Aligned with IEEE Std 828 and SEN4100 Weeks 8 & 10 Configuration Management Audits, both **Functional Configuration Audit (FCA)** and **Physical Configuration Audit (PCA)** were formally executed prior to Milestone 3 sign-off:
+
+| Audit Type & Control Check | Verification Command / Evidence | Result |
 | --- | --- | :---: |
+| **FCA — Requirements & Test Verification** | All 6 MVP modules (`US-101`–`US-602`) verified across `65/65` QA, RBAC (`22/22`), E2E (`17/17`), Chrome QA (`6/6`), and remote smoke (`5/5`) tests + live pilot KPIs (`AC2`–`AC4`). | **PASS** |
+| **PCA — Baseline Manifest & Reproducibility** | Dependency lockfiles (`backend/package-lock.json`, `frontend/package-lock.json`), `.env.example` templates, SQL migrations (`001`–`003`), `render.yaml`, `vercel.json`, `v1.0` tag/release notes, and `1.0.0` API version match across `main` & live production. | **PASS** |
+| **Branch Protection (`main` & `dev`)** | `gh api` confirmed `pr_required: true`, required CI checks (`Backend Install & Syntax Check`, `Frontend Install & Production Build`), `allow_force_pushes: false`, `allow_deletions: false` on both `main` and `dev`. | **PASS** |
 | **Zero `.env` or secret files in Git history** | `git log --all --full-history -- "**/.env" ".env" "backend/.env" "frontend/.env"` returned **0 commits** | **PASS** |
 | **Strict `.gitignore` coverage** | Ignores `.env`, `.env.*`, `node_modules/`, `dist/`, build artifacts, and local PDF references | **PASS** |
-| **Environment templates provided** | `backend/.env.example` & `frontend/.env.example` contain placeholder keys only (no real secrets) | **PASS** |
-| **Zero-PII database backup dump** | `database/backup/clubhub_full_backup.sql` (`553` lines, `22,342` bytes, clean UTF-8): contains DDL + RLS + KVKK RPC + 5 sample clubs only; **0** personal user records | **PASS** |
-| **KVKK EU Region Enforcement** | `SUPABASE_REGION=eu-central-1` verified on production Render & Supabase EU project (`txhozzqgicjqdrbjhovg.supabase.co`) | **PASS** |
-| **Corrective SCM Actions Logged** | (1) Early Faz 0 committer metadata on `#03`–`#04` aligned to `devrandumann` before opening Sprint 1; (2) PR `#21` base branch caught & retargeted from `main` to `dev` prior to merge | **PASS** |
+| **Zero-PII database backup dump** | `database/backup/clubhub_full_backup.sql` (`553` lines, `22,342` bytes, clean UTF-8 verified in `PR #41/#42`): DDL + RLS + KVKK RPC + 5 sample clubs only; **0** personal user records | **PASS** |
+| **KVKK EU Region & `tech-debt` Transparency** | `SUPABASE_REGION=eu-central-1` live on Render/Supabase; deliberate v1.0 trade-offs transparently tracked via GitHub `tech-debt` label (Issues `#43`, `#44`, `#45` — non-blocking v2.0 backlog). | **PASS** |
+| **Corrective SCM Actions Logged** | (1) Early Faz 0 committer metadata on `#03`–`#04` aligned to `devrandumann`; (2) PR `#21` base retargeted from `main` to `dev` prior to merge; (3) PCA audit (`PR #41/#42`) repaired UTF-8 SQL backup encoding and relative doc links. | **PASS** |
 
 ---
 
 ## 8. Final Audit Sign-Off
 
-The ClubHub Git repository (`Danx-T/software_pm`) passes all Software Configuration Management controls for Milestone 3. The codebase is reproducible, secret-free, continuously verified by CI (`42/42`), and ready for final IEEE documentation consolidation (`#53`–`#56`) and `v1.0` production release tagging.
+The ClubHub Git repository (`Danx-T/clubhub`) passes both **Functional Configuration Audit (FCA)** and **Physical Configuration Audit (PCA)** controls for Milestone 3 (`50/50` CI green, protected `main`/`dev`, public Scrum board `17/17 Done`, `v1.0` Release Notes with Known Limitations).

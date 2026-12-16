@@ -15,34 +15,38 @@
 
 ## 1. Executive EVM Summary (Gate 6 — Project Closure)
 
+**Earned Value Measurement Rule (Week 9 §2.2):** ClubHub enforces the objective **`0/100 Progress Rule`** across all 1–2 week Work Packages (`9–15h` each) to prevent the *"90% Done Syndrome"*: a Work Package earns `0%` EV while in progress and `100%` EV only after passing its written Definition of Done (DoD), automated verification, and PR merge into `dev`.
+
 At final closure (Week 13 / Day 65), **100% of planned baseline scope** (`17 / 17` WBS Work Packages, `88 / 88` Story Points, all 6 MVP modules, and all 8 Acceptance Criteria `AC1`–`AC8`) has been delivered within the approved **180.0 person-hour** time-box and **0 TRY** direct cash budget:
 
 | EVM Metric | Formula | Final Value (Week 13 / Day 65) | Interpretation |
 | --- | --- | :---: | --- |
 | **Budget at Completion (`BAC`)** | Baseline Total Effort | **`180.0h`** (`88 SP`) | Fixed 3-member × 60h Charter baseline |
 | **Planned Value (`PV`)** | Cumulative Baseline Plan | **`180.0h`** | 100% of 13-week schedule elapsed |
-| **Earned Value (`EV`)** | Completed Work Baseline Value | **`180.0h`** (`88 SP`) | 17/17 WBS Work Packages complete (100%) |
+| **Earned Value (`EV`)** | `0/100 Rule` Completed Value | **`180.0h`** (`88 SP`) | 17/17 WBS Work Packages complete (100%) |
 | **Actual Cost (`AC`)** | Actual Effort Expended | **`180.0h`** (`0 TRY`) | Exact adherence to `≤6.0h/wk` cap |
 | **Schedule Variance (`SV`)** | `EV − PV` | **`0.0h`** | Zero schedule slippage |
 | **Cost Variance (`CV`)** | `EV − AC` | **`0.0h`** | Zero effort overrun |
 | **Schedule Performance Index (`SPI`)** | `EV / PV` | **`1.00`** | Delivered exactly on schedule (65 working days) |
 | **Cost Performance Index (`CPI`)** | `EV / AC` | **`1.00`** | Exact planned efficiency maintained |
 | **Estimate at Completion (`EAC`)** | `BAC / CPI` | **`180.0h`** | Matches original BAC (`0.0h` variance) |
+| **Estimate to Complete (`ETC`)** | `EAC − AC` | **`0.0h`** | Zero remaining project work at closure |
 | **Variance at Completion (`VAC`)** | `BAC − EAC` | **`0.0h`** | Full **18.0h (10%)** contingency reserve preserved |
+| **To-Complete Perf. Index (`TCPI_BAC`)** | `(BAC − EV) / (BAC − AC)` | **`1.00`** *(Gates 1–5)* / **Done** *(Gate 6)* | Realistic `1.00` efficiency required & met at every gate |
 | **Direct Cash Expenditure** | Cloud & Tooling Out-of-Pocket | **`0 TRY`** | 100% free tiers (GitHub, Supabase EU, Render, Vercel) |
 
 ---
 
 ## 2. Cumulative 13-Week EVM Tracking Across All 6 Reporting Gates
 
-| Reporting Gate | Period | PV | EV | AC | SV | CV | SPI | CPI | Cum. SP | Gate Deliverable Verified |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | --- |
-| **Gate 1 — End of Initiation** | Wk 4 (D20) | 36.0h | 36.0h | 36.0h | 0.0h | 0.0h | `1.00` | `1.00` | `15 / 88` | **M1 Submitted**, Backlog & Staging CI Live |
-| **Gate 2 — End of Sprint 1** | Wk 6 (D30) | 68.0h | 68.0h | 68.0h | 0.0h | 0.0h | `1.00` | `1.00` | `30 / 88` | **M2 Baseline**, 7-Table SQL/RLS & Wireframes |
-| **Gate 3 — End of Sprint 2** | Wk 8 (D40) | 100.0h | 100.0h | 100.0h | 0.0h | 0.0h | `1.00` | `1.00` | `46 / 88` | **Arch Freeze**: Auth/RBAC, Clubs & Memberships |
-| **Gate 4 — End of Sprint 3** | Wk 10 (D50) | 132.0h | 132.0h | 132.0h | 0.0h | 0.0h | `1.00` | `1.00` | `64 / 88` | **All 6 MVP Modules Complete** (Feature Freeze) |
-| **Gate 5 — End of Sprint 4** | Wk 12 (D60) | 164.0h | 164.0h | 164.0h | 0.0h | 0.0h | `1.00` | `1.00` | `80 / 88` | **Live HTTPS Production & Pilot Trials Passed** |
-| **Gate 6 — Final Closure** | Wk 13 (D65) | **180.0h** | **180.0h** | **180.0h** | **0.0h** | **0.0h** | **`1.00`** | **`1.00`** | **`88 / 88`** | **M3 IEEE Final Docs, SCM Audit & `v1.0` Release** |
+| Reporting Gate | Period | PV | EV | AC | SV | CV | SPI | CPI | ETC | `TCPI_BAC` | Cum. SP | Gate Deliverable Verified |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: | --- |
+| **Gate 1 — End of Initiation** | Wk 4 (D20) | 36.0h | 36.0h | 36.0h | 0.0h | 0.0h | `1.00` | `1.00` | 144.0h | `1.00` | `15 / 88` | **M1 Submitted**, Backlog & Staging CI Live |
+| **Gate 2 — End of Sprint 1** | Wk 6 (D30) | 68.0h | 68.0h | 68.0h | 0.0h | 0.0h | `1.00` | `1.00` | 112.0h | `1.00` | `30 / 88` | **M2 Baseline**, 7-Table SQL/RLS & Wireframes |
+| **Gate 3 — End of Sprint 2** | Wk 8 (D40) | 100.0h | 100.0h | 100.0h | 0.0h | 0.0h | `1.00` | `1.00` | 80.0h | `1.00` | `46 / 88` | **Arch Freeze**: Auth/RBAC, Clubs & Memberships |
+| **Gate 4 — End of Sprint 3** | Wk 10 (D50) | 132.0h | 132.0h | 132.0h | 0.0h | 0.0h | `1.00` | `1.00` | 48.0h | `1.00` | `64 / 88` | **All 6 MVP Modules Complete** (Feature Freeze) |
+| **Gate 5 — End of Sprint 4** | Wk 12 (D60) | 164.0h | 164.0h | 164.0h | 0.0h | 0.0h | `1.00` | `1.00` | 16.0h | `1.00` | `80 / 88` | **Live HTTPS Production & Pilot Trials Passed** |
+| **Gate 6 — Final Closure** | Wk 13 (D65) | **180.0h** | **180.0h** | **180.0h** | **0.0h** | **0.0h** | **`1.00`** | **`1.00`** | **0.0h** | **Done** | **`88 / 88`** | **M3 IEEE Final Docs, SCM Audit & `v1.0` Release** |
 
 ---
 
@@ -73,14 +77,18 @@ Per Charter §3.5, every squad member remained within the **60.0-hour total allo
 
 ---
 
-## 5. Change Control Board (CCB) Closure Summary
+## 5. Change Control Board (CCB) & Corrective Action Log
 
 Throughout the 13-week lifecycle (see [ccb-change-log.md](../governance/ccb-change-log.md)):
-- **Formal Scope / Schedule / Budget Change Requests (`CR`):** **0** — the approved Milestone 1 Scope Baseline and Milestone 2 WBS/Schedule/Effort Baselines remained 100% intact.
-- **In-Scope Quality & Pilot Refinements (Zero Baseline Impact):**
-  - **Sprint 4 QA (`5.1.1`, `#41`–`#43`):** 5 minor defects (`DEF-01`–`DEF-05`: inactive club lookup guard, UUID query guard, favicon 404, account page copy formatting, React Router v7 flags) resolved inside `5.1.1`.
-  - **Sprint 4 Pilot Refinements (`5.2.1`, `#49`–`#50`):** CORS `maxAge` & `Content-Disposition` header exposure, consistent Turkish API error strings, anonymous summary timestamp stripping, board navbar single-row layout, and mobile `375px` modal button stacking resolved inside `5.2.1`.
-- **Out-of-Scope Exclusions Enforced (`Risk R-03`):** All 8 exclusions in Scope §4.5 (event approval workflow, room booking, email/SMS alerts, payments/tickets, native mobile apps, OBS/SSO, heavy BI charts, social chat) were strictly deferred to the v2.0 wishlist with **zero scope creep**.
+- **Formal Change Requests Evaluated (`CR-01`–`CR-03`):** `2 Approved` in-scope quality/privacy/deployment changes (`CR-01` CORS & Vercel env config; `CR-02` KVKK anonymous timestamp stripping & `401` redirect — `0.0h` BAC impact) and `1 Rejected / Deferred to v2.0` (`CR-03` event approvals, automated email & self-service password reset — protecting Scope §4.5 and `Risk R-03`).
+
+### Corrective & Preventive Action Log (Week 9 §7)
+
+| Action ID | Trigger / Observed Lag | Root Cause | Concrete Corrective / Preventive Action | Outcome & Evidence |
+| :---: | --- | --- | --- | --- |
+| **`CA-01`** | Sprint 4 QA (`5.1.1`) surfaced 5 defects (`DEF-01`–`DEF-05`) across club lookup, UUID query parsing & Chrome warnings. | Inactive-club guard omission & React Router v7 flags not enabled during rapid Sprint 2–3 builds. | Fixed all 5 defects immediately inside `5.1.1` (`#41`, `#43`) and added automated regression assertions in `testRbacSecurity.js` & `testAcceptance6Modules.js`. | `60/60` QA checks passed; `0` Chrome console errors/warnings prior to cutover. |
+| **`CA-02`** | Initial Vercel production signup threw `Failed to fetch` during `6.1.1` cutover. | `VITE_API_BASE_URL` had defaulted to `http://localhost:4000/api` and was initially marked *Sensitive* in Vercel, preventing client bundle injection. | Recreated `VITE_API_BASE_URL` as public *Config* (`https://clubhub-api-prod-qgfz.onrender.com/api`), redeployed Vercel, and added `CR-01` CORS hardening. | Live signup, login & `5/5` remote Render smoke tests passed immediately over HTTPS. |
+| **`CA-03`** | Physical Configuration Audit (`PCA`) caught UTF-8 mojibake in `clubhub_full_backup.sql`, 8 local `file:///` doc links, private Project #2, and unprotected `main`/`dev`. | PowerShell 5.1 default encoding mangled Turkish characters when concatenating SQL files; manual local links entered M3 docs. | Rebuilt SQL backup via pure UTF-8 Node.js script (`22,342` bytes, `0` mojibake), converted all links to relative GitHub paths (`PR #41/#42`), published Board #2, and enabled `main`/`dev` branch protection. | Full PCA & ORR passed (`50/50` CI green; API `version: "1.0.0"` live). |
 
 ---
 
@@ -103,7 +111,35 @@ Every risk defined in Milestone 2 ([04-risk-register.md](../milestone-2/04-risk-
 
 ---
 
-## 7. Schedule Performance vs. Milestone 2 CPM Baseline
+## 7. Residual Risks, Secondary Risks, ORR & Formal Project Closure (Week 10)
+
+### 7.1 Residual Risk & Secondary Risk Analysis (Week 10 §1.1)
+- **Residual Risks (Remaining exposure after mitigations):**
+  - **`R-08` (Free-Tier Cloud Limits):** Even with active health checks and a verified 10-minute local fallback dump, Render's free tier retains a ~20–40s cold-start latency after 15 minutes idle (tracked transparently as `TD-01` / Issue `#43`).
+  - **`R-04` (KVKK Full Institutional Rollout):** Technical KVKK controls (`eu-central-1`, consent, self-delete, anonymous summary hardening) are verified (`AC7`), but real university-wide rollout beyond the course requires formal Haliç University Data Protection Officer (DPO) legal review (Milestone 1 TELOS §5.3).
+- **Secondary Risks (New risks introduced by mitigation choices):**
+  - **Supabase BaaS Adoption (`R-09` Mitigation → `R-08` Dependency):** Eliminating custom auth/DB server administration via Supabase introduced free-tier vendor lock-in and a 7-day inactivity auto-pause threshold, which we countered via `database/backup/clubhub_full_backup.sql` and our local fallback guide.
+  - **Strict §4.5 Email Exclusion (`R-03` Avoidance → `TD-02` Operational Trade-Off):** Deferring automated email/SMTP protected the 180h schedule but created a secondary operational requirement where forgotten passwords rely on Supabase Admin API intervention until v2.0 (`Issue #44`).
+
+### 7.2 Operational Readiness Review (`ORR` — Week 10 §2.2)
+
+| ORR Domain | Verification Result | Concrete Artifact / Evidence |
+| --- | --- | --- |
+| **Observability & Alerting** | Live `/api/health` endpoint reports uptime, environment (`production`), DB status (`connected`) & region (`eu-central-1`); Render & Vercel runtime logs active. | https://clubhub-api-prod-qgfz.onrender.com/api/health (`200 OK`, `version: "1.0.0"`) |
+| **Rollback & Disaster Recovery** | Clean single-file UTF-8 PostgreSQL dump (`553` lines, `22,342` bytes, zero PII) + tiered 2/8/10-minute fallback playbook verified (`RTO ≤ 10 min`). | `database/backup/clubhub_full_backup.sql` & `02-local-demo-fallback-guide.md` |
+| **Security & Compliance** | `0` secrets in Git history, valid managed HTTPS/TLS on Vercel/Render/Supabase, `22/22` RBAC negative tests passing, `main`/`dev` branch protection active, KVKK EU verified. | `testRbacSecurity.js`, `01-git-scm-audit-report.md` |
+| **Support & Documentation** | Consolidated IEEE doc, ERD/KVKK map, End-User Guide (Turkish), Local Fallback Playbook, and `v1.0` Release Notes with Known Limitations published. | `docs/milestone-3/`, `docs/user-guide/clubhub-end-user-guide.md` |
+
+### 7.3 Formal Project Closure Classification (Week 10 §3.1–3.2)
+- **Termination Type:** **Closure by Extinction (Normal Completion)** — ClubHub achieved 100% of approved scope (`17/17` WBS), quality (`AC1`–`AC8`), and course milestones within the 13-week academic schedule and formally concludes at Milestone 3.
+- **Three Closure Dimensions:**
+  1. **Technical & Operational Handover:** Live HTTPS MVP delivered (`v1.0`), `65/65` tests passed, End-User Guide & Local Fallback Playbook handed over; post-course warranty/v2.0 wishlist cleanly separated (`TD-01`–`TD-03`).
+  2. **Contractual & Financial Closure:** Final effort reconciled (`AC = 180.0h` vs. `BAC = 180.0h`, `0.0h` reserve used, **`0 TRY`** total cloud/tool expenditure); zero unpaid vendor contracts.
+  3. **Administrative & Organizational Closure:** Full Baseline Package archived in public GitHub repository (`Danx-T/clubhub`, tag `v1.0`, `17/17` Board #2 `Done`) + Blameless Post-Mortem recorded in `04-final-ieee-project-documentation.md` §8.2.
+
+---
+
+## 8. Schedule Performance vs. Milestone 2 CPM Baseline
 
 - **Baseline CPM Duration (`1.1.2`):** 65 working days (13.0 weeks; 13 Critical Path nodes, `σ_CP = 3.02 days`).
-- **Actual Delivery:** All 3 formal course milestones (**M1 Week 4**, **M2 Week 7**, **M3 + Oral Defense Week 13**) and all 4 internal Sprint Gates (**Wks 6, 8, 10, 12**) delivered with **zero schedule variance (`SV = 0.0h`, `SPI = 1.00`)**.
+- **Actual Delivery:** All 3 formal course milestones (**M1 Week 4**, **M2 Week 7**, **M3 + Oral Defense Week 13**) and all 4 internal Sprint Gates (**Wks 6, 8, 10, 12**) delivered with **zero schedule variance (`SV = 0.0h`, `SPI = 1.00`, `ETC = 0.0h`)**.
