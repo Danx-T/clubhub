@@ -10,7 +10,7 @@
 | **Document Standards Alignment** | IEEE Std 1058 (SPMP) • IEEE Std 830 (SRS) • IEEE Std 1016 (SDD) • IEEE Std 829 (Test Docs) |
 | **Release Baseline** | **Version `1.0` (Production MVP)** — Final Consolidation Date: `2026-12-16` |
 | **Live Production Deployment** | Web App (Vercel): https://clubhub-zeta.vercel.app<br>REST API (Render EU): https://clubhub-api-prod-qgfz.onrender.com<br>Database & Auth (Supabase EU): `eu-central-1` (Frankfurt, KVKK Compliant) |
-| **Source Repository & Board** | GitHub: https://github.com/Danx-T/software_pm<br>Scrum Board: https://github.com/users/Danx-T/projects/2 |
+| **Source Repository & Board** | GitHub: https://github.com/Danx-T/clubhub (Release: **`v1.0`**)<br>Scrum Board (Public, `17/17 Done`): https://github.com/users/Danx-T/projects/2 |
 
 ---
 
@@ -148,7 +148,39 @@ flowchart LR
 
 ---
 
-## 5. Software Verification, RBAC Security & Live Pilot Validation (IEEE 829)
+## 5. Software Verification, Quality Profile, RBAC Security & Live Pilot Validation (IEEE 829)
+
+### 5.0 Quality Assurance Policy, ISO/IEC 25010 Profile, Quantitative Metrics & Technical Debt (Week 7)
+
+#### Written Definition of Done (DoD) Policy
+No WBS work package or pull request is marked `Done` (or awarded `100%` EV under the `0/100 Rule`) unless it satisfies all five team gates:
+1. Code passes GitHub Actions CI (`Backend Install & Syntax Check` + `Frontend Install & Production Build`) on Node.js 20.
+2. Changes enter `dev` and `main` strictly via Pull Request under active GitHub Branch Protection (zero direct pushes, zero force pushes).
+3. Automated functional, RBAC, or smoke verification relevant to the module passes with zero open critical/blocking defects (`AC6`).
+4. KVKK privacy constraints (`eu-central-1`, minimal PII, consent/deletion or anonymity isolation) are preserved (`AC7`).
+5. Traceable documentation and GitHub Projects Board #2 status (`Done`) are updated.
+
+#### ISO/IEC 25010 Quality Profile (Top 3 Prioritized Characteristics & Measurable NFR Test Cases)
+
+| Priority & ISO/IEC 25010 Attribute | Sub-Characteristics Targeted | Measurable NFR Target | Verified Test Case & Live Result |
+| :---: | --- | --- | --- |
+| **1. Security** | Confidentiality, Integrity, Accountability | `0` unauthorized `HTTP 200` responses across 3 roles; `0` PII leaked in anonymous surveys; `0` secrets in Git | `npm run test:rbac` (**`22/22 PASS`**), `DELETE /api/auth/account` (`post-delete login → 401`), anonymous summary PII count = **`0`**, Git `.env` history = **`0`**. |
+| **2. Usability** | Learnability, Operability, Accessibility | Survey creation `< 300s` (`AC2`); Event registration `< 60s` (`AC3`); Satisfaction `≥ 80%` (`AC4`); `0` horizontal overflow at `375×812` | Live HTTPS pilot trials: **`AC2 = 84.14s`**, **`AC3 = 10.3s`**, **`AC4 = 9/9 (100%)` / `4.46 / 5`**, Chrome `375px` `scrollWidth === 375`. |
+| **3. Functional Suitability & Reliability** | Completeness, Correctness, Recoverability | `100%` must-have stories pass (`AC1`); Turkish Excel CSV integrity; Disaster Recovery `RTO ≤ 10 min` (`R-08`) | `npm run test:acceptance` (**`17/17 PASS`** incl. UTF-8 BOM `0xEF 0xBB 0xBF`), `5/5` remote Render smoke (`200 OK`, `version: 1.0.0`), clean `553`-line UTF-8 restore dump + fallback playbook. |
+
+#### Quantitative Quality Metrics (`Defect Density` & `Defect Removal Efficiency`)
+- **Confirmed Pre-Closure Technical Defects Resolved (`E`):** `7` total (`DEF-01`–`DEF-05` caught during Sprint 4 QA `5.1.1` + `2` cutover/PCA defects: Vercel `VITE_API_BASE_URL` *Sensitive* misconfiguration and PowerShell UTF-8 mojibake in `clubhub_full_backup.sql`), plus `8` non-defect pilot UX enhancements shipped in `#49`–`#50`.
+- **Escaped Critical Defects Post-`v1.0` Closure (`D`):** `0` *(within the course evaluation window; long-term post-course production warranty is outside course scope)*.
+- **Defect Density (`DD`):** `7 / 159.39 Adjusted FP = 0.044 confirmed defects / FP` (`0.85 defects / KLOC` across `8.28 KLOC`).
+- **Defect Removal Efficiency (`DRE`):** `DRE = E / (E + D) × 100% = 7 / (7 + 0) × 100% = 100.0%` prior to final M3 delivery (`AC6`).
+
+#### Technical Debt Register — Martin Fowler Quadrant (Tracked via GitHub `tech-debt` Label)
+
+| ID & GitHub Issue | Fowler Quadrant | Deliberate Trade-Off Description | Current Mitigation & v2.0 Paydown Plan |
+| :---: | :---: | --- | --- |
+| **`TD-01`** (`#43`) | **Prudent & Deliberate** | Render free tier sleeps after 15 min idle (~20–40s cold-start) to preserve the `0 TRY` cash budget (`Charter §3.8`). | Pre-demo `/api/health` warm-up + User Guide note + 10-min fallback guide; paydown via always-on university hosting in v2.0. |
+| **`TD-02`** (`#44`) | **Prudent & Deliberate** | Self-service email password reset & automated emails excluded per Scope §4.5 (`Risk R-03`) to fit 180h. | Admin password update via Supabase Admin API; paydown via university SMTP + `resetPasswordForEmail()` in v2.0. |
+| **`TD-03`** (`#45`) | **Prudent & Deliberate** | QA effort prioritized high-realism API security & E2E verification (`65/65`) over isolated frontend/backend unit test suites. | Continuous GitHub Actions CI (`50/50`) + automated E2E/RBAC scripts; paydown via Vitest/Supertest (`≥70%` branch coverage) + ESLint gate in v2.0. |
 
 ### 5.1 Automated & Interactive QA Verification Results (`WBS 5.1.1`)
 All verification suites executed cleanly against the live Supabase EU database with **100% pass rate** and **zero open critical/blocking defects** (detailed in [functional-and-rbac-test-report.md](../testing/functional-and-rbac-test-report.md)):
@@ -195,14 +227,14 @@ All 5 minor/medium defects identified during QA (`DEF-01` inactive club access g
 ## 7. Software Configuration Management (SCM) Audit & Final EVM Closure
 
 ### 7.1 Git SCM Audit Highlights ([01-git-scm-audit-report.md](01-git-scm-audit-report.md))
-- **Branching Discipline:** Clean `topic → dev → main → v1.0` promotion model across 17 WBS topic branches and **23 merged Pull Requests** (`#18`–`#40`).
-- **Balanced 3-Member Commit History:** **56 total planned commits** (`Danx-T: 19 [33.9%]`, `devrandumann: 18 [32.1%]`, `mtahasen: 19 [33.9%]`), aligning directly with the equal `60h/60h/60h` effort split.
-- **CI/CD & Hygiene:** **46 / 46 (`100%`)** GitHub Actions CI runs (`ClubHub CI & Staging Check`: Node 20 backend syntax check + Vite production build) succeeded; **0** `.env` or secret files exist anywhere in Git history; **17 / 17** WBS packages tracked 1-to-1 and marked `Done` on GitHub Projects Board #2.
+- **Branching Discipline & Protection:** Clean `topic → dev → main → v1.0` promotion model across 17 WBS topic branches and **25 merged Pull Requests** (`#18`–`#42`), with active GitHub Branch Protection (`pr_required: true`, required CI checks, force-push & deletion blocked) on both `main` and `dev`.
+- **Balanced 3-Member Commit History:** **56 planned WBS commits** (`Danx-T: 19 [33.9%]`, `devrandumann: 18 [32.1%]`, `mtahasen: 19 [33.9%]`) plus 1 post-audit PCA polish commit (`PR #41/#42`), aligning directly with the equal `60h/60h/60h` effort split.
+- **CI/CD, FCA/PCA & Hygiene:** **50 / 50 (`100%`)** GitHub Actions CI runs (`ClubHub CI & Staging Check`: Node 20 backend syntax check + Vite production build) succeeded; both **Functional Configuration Audit (FCA)** and **Physical Configuration Audit (PCA)** passed; **0** `.env` or secret files exist anywhere in Git history; **17 / 17** WBS packages closed & marked `Done` on **Public** GitHub Projects Board #2; `v1.0` Release Notes published with Known Limitations.
 
-### 7.2 Final 13-Week EVM & CCB Summary ([03-final-evm-and-closure-report.md](03-final-evm-and-closure-report.md))
-- **Final EVM Metrics (Gate 6 — Week 13 / Day 65):** `BAC = PV = EV = AC = 180.0h` (`88 / 88 SP`), `SV = 0.0h`, `CV = 0.0h`, **`SPI = 1.00`**, **`CPI = 1.00`**, `EAC = 180.0h`, `VAC = 0.0h`.
+### 7.2 Final 13-Week EVM, CCB & Formal Closure Summary ([03-final-evm-and-closure-report.md](03-final-evm-and-closure-report.md))
+- **Final EVM Metrics (`0/100 Rule`, Gate 6 — Week 13 / Day 65):** `BAC = PV = EV = AC = 180.0h` (`88 / 88 SP`), `SV = 0.0h`, `CV = 0.0h`, **`SPI = 1.00`**, **`CPI = 1.00`**, `EAC = 180.0h`, **`ETC = 0.0h`**, `VAC = 0.0h`, `TCPI_BAC = 1.00` across Gates 1–5 (`Done` at Gate 6).
 - **Budget & Contingency:** **`0 TRY`** direct cash cost; **`0.0h / 18.0h`** contingency reserve consumed; all 3 squad members stayed within the `≤ 6.0h/week` cap (`DT: 60.0h`, `DD: 60.0h`, `MT: 60.0h`).
-- **Change Control (`ccb-change-log.md`):** **0** unauthorized baseline changes; minor QA defect fixes (`5.1.1`) and pilot UX refinements (`5.2.1`) were absorbed cleanly within their existing WBS effort budgets.
+- **Change Control & Corrective Actions (`ccb-change-log.md`):** **3 formal CRs** evaluated (`CR-01` CORS/env & `CR-02` KVKK timestamp hardening **Approved** with `0.0h` BAC impact; `CR-03` event approvals/email/password reset **Rejected/Deferred to v2.0**), paired with **3 documented Corrective Actions** (`CA-01`–`CA-03`), **Residual/Secondary Risk Analysis**, **4-Domain Operational Readiness Review (ORR)**, and **Closure by Extinction** across Technical, Financial, and Administrative dimensions.
 
 ---
 
@@ -217,15 +249,33 @@ All 5 minor/medium defects identified during QA (`DEF-01` inactive club access g
 | **`AC3`** | Event registration `< 1 min` (`≥ 5` students) | Live HTTPS pilot trials: `12.0s`, `8.5s`, `9.4s`, `12.2s`, `9.2s` → **Mean `10.3s`** (`< 60s`) | **PASS** |
 | **`AC4`** | `≥ 80%` pilot tester satisfaction | Live HTTPS pilot sessions: **`9 / 9` (`100%`) satisfactory**, mean **`4.46 / 5`** | **PASS** |
 | **`AC5`** | 3-role RBAC isolation | `22/22` live negative RBAC tests (`testRbacSecurity.js`) + live browser `403` verification | **PASS** |
-| **`AC6`** | 0 open critical / blocking defects | `DEF-01`–`DEF-05` closed; `65/65` QA & smoke checks green; `46/46` CI builds green | **PASS** |
+| **`AC6`** | 0 open critical / blocking defects | `DEF-01`–`DEF-05` closed; `DRE = 100%`; `65/65` QA & smoke checks green; `50/50` CI builds green | **PASS** |
 | **`AC7`** | KVKK data minimization, consent & deletion | EU `eu-central-1` DB, 4-field user PII minimum, explicit consent modal, verified `DELETE /api/auth/account`, zero PII in anonymous summaries | **PASS** |
 | **`AC8`** | M1 (W4), M2 (W7), M3 + Defense (W13) on time | M1, M2, and consolidated M3 IEEE package + `v1.0` production release delivered on schedule | **PASS** |
 
-### 8.2 Squad Lessons Learned
-1. **Early Staging CI/CD Pays Dividends (`WBS 3.1.1`):** Setting up GitHub Actions and Supabase EU connectivity in Week 4 prevented late-stage integration failures and caught production environment-variable issues (`VITE_API_BASE_URL` config vs. sensitive exposure on Vercel) immediately during cutover.
-2. **Defense-in-Depth Beats Client-Only Guards:** Pairing server-side Express RBAC middleware with PostgreSQL RLS and database-level unique constraints (`UNIQUE (survey_id, user_id)`) made `AC5` security and single-response survey integrity provably airtight even against direct API calls.
-3. **Browser-Level Pilot Testing Surfaces Real UX Friction:** Even after `60/60` backend/functional tests passed, live HTTPS trials on desktop and `375×812` mobile uncovered real ergonomics improvements (CORS `Content-Disposition` header exposure for CSV filenames, board navbar wrapping, mobile modal button stacking, and `401` session-expiry redirect).
-4. **Strict Scope Discipline Protects Small Teams:** Enforcing the 8 §4.5 exclusions through the CCB enabled a 3-student team to deliver a complete, polished, live HTTPS MVP inside 180 person-hours.
+### 8.2 Blameless Post-Mortem & Organizational Learning (Mandatory Week 10 Closure Section)
+
+Following the SEN4100 Week 10 Blameless Post-Mortem framework, the squad reviewed the objective timeline, baseline vs. actual performance, quality/risk outcomes, and systemic process lessons:
+
+#### 1. Baseline vs. Actual Comparison
+- **Timeline & Effort:** Planned `65 working days / 180.0h / 88 SP` → Delivered **`65 working days / 180.0h / 88 SP`** (`SPI = 1.00`, `CPI = 1.00`, `0.0h / 18.0h` contingency reserve consumed, `0 TRY` cash spent).
+- **Scope & Change Control:** All 6 MVP modules (`17/17` WBS) delivered with `0` scope creep; `CR-01` & `CR-02` approved with `0h` BAC impact, and `CR-03` (event approvals / email / password reset) formally deferred to v2.0.
+- **Code Size Calibration (OPA Update):** Function Point gearing estimated `3.19 KLOC` for core logic; actual full repository reached `8.28 KLOC` when including automated QA/RBAC/smoke verification scripts (`~1.2 KLOC`) and responsive CSS styling. Future team estimates should explicitly separate verification harness LOC from application LOC.
+
+#### 2. Quality, Technical Debt & Risk Summary
+- **Verification:** `65/65` automated QA, 3-role RBAC (`22/22`), E2E (`17/17`), browser QA (`6/6`), and remote smoke (`5/5`) checks passed; `50/50` GitHub Actions CI runs green; `DD = 0.044 defects/FP`, `DRE = 100%` pre-closure.
+- **Known Limitations (`tech-debt` Issues `#43`–`#45`):** Render 15-min free-tier cold-start (`TD-01`), admin-assisted password resets while SMTP is deferred per §4.5 (`TD-02`), and expanding isolated unit tests (`TD-03`).
+- **Top Risks Outcome:** All 4 Red risks (`R-01` exams, `R-02` COCOMO gap, `R-03` scope creep, `R-04` KVKK) and 4 Yellow risks (`R-05` pilot, `R-06` RBAC, `R-07` learning curve, `R-08` free-tier availability) closed or mitigated with explicit residual/secondary risk tracking.
+
+#### 3. Three Concrete Honest Takeaways (Keep • Bottleneck & 5 Whys • Do Differently)
+1. **What Worked Well (Keep):** Early Week 4 CI/CD (`3.1.1`), pairing server-side Express RBAC middleware with PostgreSQL RLS + DB unique constraints (`AC5`), and strictly enforcing §4.5 exclusions via the CCB enabled a 3-student team to ship a live HTTPS 6-module MVP inside 180h.
+2. **What Bottleneck Slowed the Squad Down (5 Whys Root-Cause Analysis):**
+   - *Incident A — Live Production `Failed to fetch` on Vercel (`6.1.1`):* Signup failed immediately after initial deploy because `VITE_API_BASE_URL` had been saved as a *Sensitive* Vercel variable (blocked from client-side Vite build exposure). **Root Cause:** Production env-var checklist verified variable *names* but did not initially specify Vercel *Config vs. Sensitive* visibility mode.
+   - *Incident B — SQL Backup UTF-8 Mojibake Caught in PCA Audit (`PR #41`):* `database/backup/clubhub_full_backup.sql` initially contained double-encoded Turkish club names because PowerShell 5.1's default ANSI encoding was used to concatenate UTF-8 SQL scripts. **Root Cause:** Backup generation lacked an automated UTF-8 script and automated restore/encoding check in CI.
+3. **What We Would Do Differently on Our Next Project (Concrete Process Assets):**
+   - Generate SQL backup bundles strictly through a cross-platform UTF-8 Node.js script and run an automated Docker PostgreSQL restore test inside GitHub Actions CI (`Week 8 GitLab lesson`: *"An untested backup is an assumption, not a baseline"*).
+   - Enable GitHub Branch Protection (`main` + `dev`) and Public Project Board visibility on Day 1 of Week 4 rather than waiting for final audit verification.
+   - Add Vitest/Supertest unit coverage and ESLint static analysis checks to the CI workflow from Sprint 1 (`TD-03`).
 
 ### 8.3 Deferred Post-Course v2.0 Backlog
 Items explicitly deferred under Scope §4.5 / Risk `R-03` for future university adoption:
@@ -249,4 +299,4 @@ Items explicitly deferred under Scope §4.5 / Risk `R-03` for future university 
 | `5.1.1` | `docs/testing/functional-and-rbac-test-report.md` | 60-Case Functional, 3-Role RBAC & KVKK QA Report |
 | `6.1.1` | `database/backup/clubhub_full_backup.sql`, `docs/deployment/production-release-checklist.md`, `production-smoke-test-log.md`, `docs/user-guide/clubhub-end-user-guide.md` | Zero-PII Backup Dump, Production Cutover, Smoke Log & End-User Guide |
 | `5.2.1` | `docs/testing/pilot-usability-report.md` | Live HTTPS Pilot Usability Timings (`AC2`, `AC3`) & Satisfaction (`AC4`) |
-| `6.2.1` (M3) | `docs/milestone-3/01-git-scm-audit-report.md` – `06-final-acceptance-checklist-v1.0.md` | Git SCM Audit, Fallback Playbook, Final EVM, IEEE Consolidation, Oral Defense Deck & `v1.0` Acceptance Checklist |
+| `6.2.1` (M3) | `docs/milestone-3/01-git-scm-audit-report.md` – `06-final-acceptance-checklist-v1.0.md` | Git SCM Audit, Fallback Playbook, Final EVM & Closure, IEEE Consolidation & `v1.0` Acceptance Checklist |
