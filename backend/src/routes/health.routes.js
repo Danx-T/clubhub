@@ -10,7 +10,7 @@ router.get('/', async (_req, res) => {
   res.status(isHealthy ? 200 : 503).json({
     status: isHealthy ? 'ok' : 'degraded',
     service: 'ClubHub API',
-    version: '0.1.0',
+    version: '1.0.0',
     environment: process.env.NODE_ENV || 'development',
     uptimeSeconds: Math.floor(process.uptime()),
     timestamp: new Date().toISOString(),

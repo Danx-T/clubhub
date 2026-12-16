@@ -37,7 +37,7 @@ app.use(express.json());
 app.get('/', (_req, res) => {
   res.json({
     service: 'ClubHub API',
-    version: '0.1.0',
+    version: '1.0.0',
     status: 'running',
   });
 });

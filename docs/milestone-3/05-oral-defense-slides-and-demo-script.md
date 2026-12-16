@@ -19,7 +19,7 @@
 | Segment | Slides | Lead Speaker | Time | Focus Area |
 | --- | :---: | --- | :---: | --- |
 | **Part 1: Management, Scope & EVM** | `1–4` | Danyal TUNÇ (`DT`) | `3.5 min` | Vision, MVP vs. §4.5 Exclusions, WBS/CPM, Final EVM & Risks |
-| **Part 2: Architecture, Security & SCM** | `5–8` | Muhammed Taha ŞEN (`MT`) | `3.5 min` | 3-Tier Cloud Stack, 7-Table DB/KVKK, 3-Role RBAC (`22/22`), Git SCM (`42/42` CI) |
+| **Part 2: Architecture, Security & SCM** | `5–8` | Muhammed Taha ŞEN (`MT`) | `3.5 min` | 3-Tier Cloud Stack, 7-Table DB/KVKK, 3-Role RBAC (`22/22`), Git SCM (`46/46` CI) |
 | **Part 3: Requirements, Pilot & Closure** | `9–11` | Devran DUMAN (`DD`) | `3.0 min` | User Stories, Board, Controlled Live Pilot (`AC2–AC4`), `AC1–AC8` Verdict |
 | **Part 4: Live Production Walkthrough** | `12` | All 3 (`MT → DD → DT → MT`) | `5.0 min` | Live HTTPS end-to-end demo across all 3 roles + KVKK self-delete |
 | **TOTAL** | **12 Slides** | **Balanced 3-Member Delivery** | **15.0 min** | Followed by Instructor Q&A |
@@ -94,8 +94,8 @@
 #### Slide 8: Git SCM Audit, CI/CD & Risk `R-08` Defense Fallback (`0:55`)
 - **Git Discipline (`Danx-T/software_pm`):**
   - `topic → dev → main → v1.0` workflow • **56 planned commits** balanced across squad (`DT: 19`, `DD: 18`, `MT: 19`).
-  - **21+ merged Pull Requests** (`#18`–`#38` + final M3 PRs) • **17/17 WBS Issues** tracked 1-to-1.
-  - **GitHub Actions CI:** **`42 / 42` (`100%`) green runs** (Node 20 syntax check + Vite production build).
+  - **23 merged Pull Requests** (`#18`–`#40`) • **17/17 WBS Issues** closed & `Done` on GitHub Projects #2.
+  - **GitHub Actions CI:** **`46 / 46` (`100%`) green runs** (Node 20 syntax check + Vite production build).
   - **Zero Secret Hygiene Leaks:** `0` `.env` files ever committed in full Git history.
 - **Resilience (`Risk R-08`):** Zero-PII single-file backup (`database/backup/clubhub_full_backup.sql`, `553` lines) + 2/8/10-minute local recovery playbook ready on presenter laptop.
 

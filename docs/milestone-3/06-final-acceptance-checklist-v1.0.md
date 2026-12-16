@@ -25,7 +25,7 @@ All eight acceptance criteria defined in Milestone 1 Scope Statement §4.4 have 
 | **`AC3`** | **Event Registration Speed** | Student registers for an event in `< 1 min` (`< 60s`) with `≥ 5` users | Controlled live HTTPS pilot sessions across 5 student accounts on desktop & `375×812` mobile (`12.0s`, `8.5s`, `9.4s`, `12.2s`, `9.2s`) → **Mean: `10.3s`** (**5.8× faster** than target; `docs/testing/pilot-usability-report.md`). | **PASS** |
 | **`AC4`** | **Pilot Usability Satisfaction** | `≥ 80%` of pilot testers rate the platform satisfactory (`≥ 4/5`) | Controlled live HTTPS pilot evaluations across all 9 demo sessions (3 boards, 5 students, 1 SKS staff): **`9 / 9` (`100%`) satisfactory**, overall mean **`4.46 / 5`** (`docs/testing/pilot-usability-report.md`). | **PASS** |
 | **`AC5`** | **3-Role Access Control** | Students cannot access board or staff features; verified for all 3 roles | `22/22` automated negative RBAC API assertions (`npm run test:rbac`) + PostgreSQL RLS policies (`database/002_rls_and_kvkk.sql`) + live browser `403 — Erişim Reddedildi` checks across `student`, cross-club `board_member`, and `staff`. | **PASS** |
-| **`AC6`** | **Defect-Free Quality** | `0` open critical/blocking defects at final delivery | All 5 QA defects (`DEF-01`–`DEF-05`) fixed & verified closed (`0` console errors / `0` warnings); all 8 pilot refinements deployed (`#49–#50`); `65/65` verification cases and `42/42` GitHub Actions CI runs green. | **PASS** |
+| **`AC6`** | **Defect-Free Quality** | `0` open critical/blocking defects at final delivery | All 5 QA defects (`DEF-01`–`DEF-05`) fixed & verified closed (`0` console errors / `0` warnings); all 8 pilot refinements deployed (`#49–#50`); `65/65` verification cases and `46/46` GitHub Actions CI runs green. | **PASS** |
 | **`AC7`** | **KVKK Data Protection** | Minimum PII, EU storage, explicit consent notice & account deletion | `public.users` stores only `full_name`, `email`, `role`, `kvkk_consent`; hosted on Supabase EU (`eu-central-1`); signup blocked (`400`) without consent; self-service `DELETE /api/auth/account` (`erase_user_personal_data()`) permanently erases PII (`post-delete login → 401`); anonymous survey summaries leak `0` PII or timestamps. | **PASS** |
 | **`AC8`** | **Course Milestones On Time** | M1 (Wk 4), M2 (Wk 7), and M3 + Oral Defense (Wk 13) delivered on time | M1 (`docs/milestone-1/`), M2 (`docs/milestone-2/`), and consolidated M3 IEEE package + defense deck (`docs/milestone-3/01`–`06`) completed on schedule with `SPI = 1.00`, `CPI = 1.00`. | **PASS** |
 
@@ -51,7 +51,7 @@ All eight acceptance criteria defined in Milestone 1 Scope Statement §4.4 have 
 | `6.1.1` | `#14` | Production HTTPS Cutover, Backup Dump & End-User Guide | 9.0h | 3 | Live Vercel/Render, `clubhub_full_backup.sql`, User Guide | **Done** |
 | `5.2.1` | `#15` | Controlled Live Pilot Usability Trials & Refinements | 9.0h | 5 | `pilot-usability-report.md`, Refinements `#49–#50` | **Done** |
 | `1.2.1` | `#17` | Sprint Governance, CCB Control, Git SCM Audit & EVM | 9.0h | 3 | `docs/governance/*`, SCM Audit & EVM Report | **Done** |
-| `6.2.1` | `#16` | Final IEEE Documentation, Oral Defense & `v1.0` Release | 15.0h | 5 | `docs/milestone-3/01`–`06` *(closes via final PR)* | **Closing (`v1.0`)** |
+| `6.2.1` | `#16` | Final IEEE Documentation, Oral Defense & `v1.0` Release | 15.0h | 5 | `docs/milestone-3/01`–`06` (`PR #39`, `PR #40`, `v1.0`) | **Done** |
 | **TOTAL** | **`17/17`** | **100% Baseline Scope** | **180.0h** | **88** | **Zero Reserve Consumed (`0.0h / 18.0h`) • `0 TRY`** | **100% Complete** |
 
 ---
@@ -61,8 +61,8 @@ All eight acceptance criteria defined in Milestone 1 Scope Statement §4.4 have 
 - [x] **No Scope Creep (`Risk R-03`):** Confirmed all 8 §4.5 exclusions remain out of scope (no event approval workflow, payments/tickets, native apps, OBS/SSO, room booking, email/SMS alerts, heavy BI charts, social chat).
 - [x] **Zero Secrets in Repository:** `git log --all --full-history -- "**/.env"` verified empty (`0` commits); `.env.example` templates contain placeholders only.
 - [x] **Production HTTPS & EU Region Verified:** Frontend (`clubhub-zeta.vercel.app`), API (`clubhub-api-prod-qgfz.onrender.com`), and Supabase DB (`eu-central-1`) all live over TLS.
-- [x] **CI/CD Stability Confirmed:** `42 / 42` (`100%`) GitHub Actions runs (`ClubHub CI & Staging Check`) succeeded prior to final merge.
-- [x] **Defense-Day Fallback Verified (`Risk R-08`):** `database/backup/clubhub_full_backup.sql` (`553` lines, `23,126` bytes, zero personal PII) and [02-local-demo-fallback-guide.md](02-local-demo-fallback-guide.md) ready for ≤ 10-minute local recovery.
+- [x] **CI/CD Stability Confirmed:** `46 / 46` (`100%`) GitHub Actions runs (`ClubHub CI & Staging Check`) succeeded across `v1.0`.
+- [x] **Defense-Day Fallback Verified (`Risk R-08`):** `database/backup/clubhub_full_backup.sql` (`553` lines, `22,342` bytes, clean UTF-8, zero personal PII) and [02-local-demo-fallback-guide.md](02-local-demo-fallback-guide.md) ready for ≤ 10-minute local recovery.
 
 ---
 
