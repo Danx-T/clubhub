@@ -43,10 +43,17 @@ export default function SignupPage() {
   return (
     <div className="auth-wrapper">
       <div className="card auth-card">
-        <h2>ClubHub Kayıt Ol</h2>
-        <p className="text-muted">
-          Yalnızca ad-soyad ve e-posta ile hızlıca öğrenci hesabı oluşturun.
-        </p>
+        <div className="auth-header">
+          <span className="auth-logo-badge" aria-hidden="true">
+            C
+          </span>
+          <div>
+            <h2>ClubHub Kayıt Ol</h2>
+            <p className="text-muted">
+              Yalnızca ad-soyad ve e-posta ile hızlıca öğrenci hesabı oluşturun.
+            </p>
+          </div>
+        </div>
 
         {error && <div className="alert alert-error">{error}</div>}
 
