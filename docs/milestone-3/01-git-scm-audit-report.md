@@ -10,8 +10,8 @@
 | **Audit Author** | Muhammed Taha ŞEN (`MT`, Lead Developer & Release Engineer) |
 | **Repository URL** | https://github.com/Danx-T/software_pm |
 | **Scrum Board URL** | https://github.com/users/Danx-T/projects/2 (`ClubHub — SEN4100 Scrum Board`) |
-| **Audit Date** | 2026-12-14 (Pre-`v1.0` Milestone 3 Closure Audit) |
-| **Audit Verdict** | **PASS — 100% Compliant (Zero Secrets Leaked, 42/42 CI Green, 1:1 WBS Traceability)** |
+| **Audit Date** | 2026-12-16 (Final `v1.0` Milestone 3 Closure Audit) |
+| **Audit Verdict** | **PASS — 100% Compliant (Zero Secrets Leaked, 46/46 CI Green, 17/17 WBS Done, `v1.0` Tagged)** |
 
 ---
 
@@ -22,9 +22,9 @@ This Configuration Management (SCM) Audit verifies that all source code, SQL dat
 The audit inspects six dimensions directly against live Git history and GitHub API metadata:
 1. Branching strategy and promotion discipline (`topic → dev → main → v1.0`).
 2. Contributor balance and commit-to-WBS traceability across all 3 squad members.
-3. Pull Request (PR) review and merge history (`#18`–`#38`).
+3. Pull Request (PR) review and merge history (`#18`–`#40`).
 4. GitHub Issues & GitHub Projects Scrum board synchronization (`#1`–`#17`).
-5. Continuous Integration (GitHub Actions) build stability (`42/42` runs).
+5. Continuous Integration (GitHub Actions) build stability (`46/46` runs).
 6. Repository security, secret hygiene (`.env` exclusion), and zero-PII database backup verification.
 
 ---
@@ -58,7 +58,7 @@ dev   ◄── Continuous Integration & Staging Branch (All WBS PRs target dev)
   - `feat/4.2.1-survey-engine`, `feat/4.3.1-events-attendance`, `feat/4.4.1-reports-csv`
   - `test/5.1.1-qa-security`, `chore/6.1.1-prod-release`, `docs/6.1.1-user-guide`
   - `docs/5.2.1-pilot-trials`, `fix/5.2.1-pilot-refinements`, `docs/6.2.1-m3-closure` *(active)*
-- **Planned Release Tag:** `v1.0` (annotated tag applied on `main` immediately following Commit `#56` and the final `dev → main` release merge).
+- **Release Tag:** **`v1.0`** (`ClubHub v1.0 — SEN4100 Final Release (M3)`, annotated tag pushed on `main` following Commit `#56` and PR `#40`).
 
 ---
 
@@ -87,9 +87,9 @@ All commits use verified Git author/committer identities mapped to the three Hal
 
 ---
 
-## 4. Complete Pull Request Audit Trail (`#18`–`#38`)
+## 4. Complete Pull Request Audit Trail (`#18`–`#40`)
 
-Every feature, documentation baseline, QA pass, pilot refinement, and production cutover was integrated via tracked GitHub Pull Requests (`21/21 MERGED`, `0` unreviewed direct pushes to `main` post-setup):
+Every feature, documentation baseline, QA pass, pilot refinement, and production cutover was integrated via tracked GitHub Pull Requests (`23/23 MERGED`, `0` unreviewed direct pushes to `main` post-setup):
 
 | PR # | Source Branch (`head`) | Target (`base`) | State | Merged At (UTC) | Scope / WBS |
 | :---: | --- | :---: | :---: | --- | --- |
@@ -114,10 +114,8 @@ Every feature, documentation baseline, QA pass, pilot refinement, and production
 | `#36` | `fix/5.2.1-pilot-refinements` | `dev` | `MERGED` | `2026-12-14 15:52` | `5.2.1` — Pilot backend tweaks (`#49`) & UI polish (`#50`) |
 | `#37` | `dev` | `main` | `MERGED` | `2026-12-14 15:54` | **Production Cutover #2** — Pilot refinements & user guide |
 | `#38` | `docs/1.2.1-governance` | `dev` | `MERGED` | `2026-12-14 15:57` | `1.2.1` — Sprint 4 Review, Board Closure & Gate 5 EVM |
-
-*Planned Final PRs (following Commit `#56`):*
-- `docs/6.2.1-m3-closure → dev` (`Closes #16` — completes WBS `6.2.1`)
-- `dev → main` (**Production Release `v1.0`** — tagged `v1.0`)
+| `#39` | `docs/6.2.1-m3-closure` | `dev` | `MERGED` | `2026-12-16 13:42` | `6.2.1` — M3 IEEE Docs, SCM Audit, EVM, Defense Deck & Checklist |
+| `#40` | `dev` | `main` | `MERGED` | `2026-12-16 13:45` | **Production Release `v1.0`** — Final Milestone 3 Closure Merge |
 
 ---
 
@@ -142,10 +140,10 @@ All 17 WBS work packages defined in Milestone 2 (`docs/milestone-2/01-wbs-and-di
 | `#13` | `5.1.1` | Functional Acceptance Testing, RBAC Security Verification & Defect Fixes | `CLOSED` (`Done`) |
 | `#14` | `6.1.1` | Production Release Cutover, Final Smoke Verification & Short End-User Guide | `CLOSED` (`Done`) |
 | `#15` | `5.2.1` | Live Pilot Usability Trials (`≥3` Board Members, `≥5` Students) & Final Refinements | `CLOSED` (`Done`) |
-| `#16` | `6.2.1` | Final Project Documentation (IEEE Format) & Team Oral Defense (Milestone 3) | `OPEN` (`In Progress` — closes at `#56`) |
+| `#16` | `6.2.1` | Final Project Documentation (IEEE Format) & Team Oral Defense (Milestone 3) | `CLOSED` (`Done`) |
 | `#17` | `1.2.1` | Ongoing Sprint Governance, CCB Change Control, Git SCM Audit & EVM Tracking (LOE) | `CLOSED` (`Done`) |
 
-**Current Board Completion:** **16 / 17 Done (`94.1%`)**; **1 / 17 In Progress (`6.2.1`)** scheduled to close upon Commit `#56` & `v1.0` tag.
+**Final Board Completion:** **17 / 17 Done (`100%`)**; **17 / 17 GitHub Issues `CLOSED`**.
 
 ---
 
@@ -157,11 +155,11 @@ All 17 WBS work packages defined in Milestone 2 (`docs/milestone-2/01-wbs-and-di
   1. `backend-check` (`ubuntu-latest`, Node.js 20): Clean install (`npm ci`) + syntax verification (`node --check`) on core server, Express app, Supabase config, and health route modules.
   2. `frontend-build` (`ubuntu-latest`, Node.js 20): Clean install (`npm ci`) + full Vite production bundle build (`npm run build`).
 - **Live Run Metrics (`gh run list --limit 100`):**
-  - **Total Workflow Runs:** **42**
-  - **Succeeded:** **42 (`100%`)**
+  - **Total Workflow Runs:** **46**
+  - **Succeeded:** **46 (`100%`)**
   - **Failed / Cancelled:** **0 (`0%`)**
-  - **Latest Verified Run on `dev`:** Run `#49328448092` (`2026-12-14T15:57:36Z`, `success`)
-  - **Latest Verified Run on `main`:** Run `#49327795458` (`2026-12-14T15:54:36Z`, `success`)
+  - **Latest Verified Run on `dev`:** Run `#49810899126` (`2026-12-16T13:44:00Z`, `success`)
+  - **Latest Verified Run on `main`:** Run `#49811119929` (`2026-12-16T13:45:08Z`, `success`)
 
 ---
 
@@ -172,7 +170,7 @@ All 17 WBS work packages defined in Milestone 2 (`docs/milestone-2/01-wbs-and-di
 | **Zero `.env` or secret files in Git history** | `git log --all --full-history -- "**/.env" ".env" "backend/.env" "frontend/.env"` returned **0 commits** | **PASS** |
 | **Strict `.gitignore` coverage** | Ignores `.env`, `.env.*`, `node_modules/`, `dist/`, build artifacts, and local PDF references | **PASS** |
 | **Environment templates provided** | `backend/.env.example` & `frontend/.env.example` contain placeholder keys only (no real secrets) | **PASS** |
-| **Zero-PII database backup dump** | `database/backup/clubhub_full_backup.sql` (`553` lines, `23,126` bytes): contains DDL + RLS + KVKK RPC + 5 sample clubs only; **0** personal user records | **PASS** |
+| **Zero-PII database backup dump** | `database/backup/clubhub_full_backup.sql` (`553` lines, `22,342` bytes, clean UTF-8): contains DDL + RLS + KVKK RPC + 5 sample clubs only; **0** personal user records | **PASS** |
 | **KVKK EU Region Enforcement** | `SUPABASE_REGION=eu-central-1` verified on production Render & Supabase EU project (`txhozzqgicjqdrbjhovg.supabase.co`) | **PASS** |
 | **Corrective SCM Actions Logged** | (1) Early Faz 0 committer metadata on `#03`–`#04` aligned to `devrandumann` before opening Sprint 1; (2) PR `#21` base branch caught & retargeted from `main` to `dev` prior to merge | **PASS** |
 

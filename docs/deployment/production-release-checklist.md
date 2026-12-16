@@ -14,12 +14,12 @@
 | Service | Branch | Variable | Purpose |
 | --- | --- | --- | --- |
 | **Render (`clubhub-api-prod`)** | `main` | `NODE_ENV=production` | Production Express runtime |
-| **Render (`clubhub-api-prod`)** | `main` | `FRONTEND_URL` | Allowed CORS origin(s), e.g. `https://<prod-app>.vercel.app` (supports comma-separated list) |
+| **Render (`clubhub-api-prod`)** | `main` | `FRONTEND_URL` | Allowed CORS origin(s): `https://clubhub-zeta.vercel.app` (supports comma-separated list) |
 | **Render (`clubhub-api-prod`)** | `main` | `SUPABASE_URL` | `https://<project-ref>.supabase.co` (HTTPS enforced) |
 | **Render (`clubhub-api-prod`)** | `main` | `SUPABASE_ANON_KEY` | Supabase Publishable key |
 | **Render (`clubhub-api-prod`)** | `main` | `SUPABASE_SERVICE_ROLE_KEY` | Supabase Secret key (server-side only; never exposed to frontend) |
 | **Render (`clubhub-api-prod`)** | `main` | `SUPABASE_REGION=eu-central-1` | KVKK EU region metadata |
-| **Vercel (Frontend Prod)** | `main` | `VITE_API_BASE_URL` | `https://<render-prod-service>.onrender.com/api` |
+| **Vercel (Frontend Prod)** | `main` | `VITE_API_BASE_URL` | `https://clubhub-api-prod-qgfz.onrender.com/api` |
 | **Vercel (Frontend Prod)** | `main` | `VITE_SUPABASE_URL` | Supabase EU project URL |
 | **Vercel (Frontend Prod)** | `main` | `VITE_SUPABASE_ANON_KEY` | Supabase Publishable key only |
 

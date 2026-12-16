@@ -7,7 +7,7 @@
 | **Mitigated Risks** | `R-08` (Supabase Free-Tier Auto-Pause / Quota Limit) & `R-09` (Hosting Availability) |
 | **Author / Owner** | Muhammed Taha ŞEN (`MT`, Lead Developer & Risk `R-08` Owner) |
 | **Recovery Time Objective (RTO)** | **≤ 10 minutes** (Milestone 2 Risk Register §5.3) |
-| **Clean Restore Artifact** | `database/backup/clubhub_full_backup.sql` (`553` lines, `23,126` bytes, zero PII) |
+| **Clean Restore Artifact** | `database/backup/clubhub_full_backup.sql` (`553` lines, `22,342` bytes, clean UTF-8, zero PII) |
 
 ---
 
@@ -51,7 +51,7 @@ Execute these checks **24 hours before** and again **30 minutes before** the ora
 3. **Run remote production smoke test suite (`5/5 PASS`):**
    ```cmd
    cd backend
-   set SMOKE_API_URL=https://clubhub-api-prod-qgfz.onrender.com/api
+   set API_BASE_URL=https://clubhub-api-prod-qgfz.onrender.com
    npm run smoke:test
    ```
 
@@ -106,7 +106,7 @@ Open **http://localhost:5173** in Chrome and verify `http://localhost:4000/api/h
 cd backend
 npm run smoke:test
 ```
-*(Without `SMOKE_API_URL`, `npm run smoke:test` automatically targets `http://localhost:4000/api`.)*
+*(Without `API_BASE_URL`, `npm run smoke:test` boots the local Express app in-process and verifies all 5 smoke checks.)*
 
 ---
 
@@ -115,7 +115,7 @@ npm run smoke:test
 Use this if the primary Supabase project pauses or hits a free-tier limit (`Risk R-08`).
 
 1. **Create a new Supabase project** in region **`Central EU (Frankfurt) — eu-central-1`** (required for KVKK compliance `AC7`).
-2. **Restore the complete database in one single step** using `database/backup/clubhub_full_backup.sql` (contains all 7 tables, triggers, foreign keys, RLS policies, `erase_user_personal_data()` KVKK RPC, and all 5 Turkish sample clubs):
+2. **Restore the complete database in one single step** using `database/backup/clubhub_full_backup.sql` (contains all 7 tables, triggers, foreign keys, RLS policies, `erase_user_personal_data()` KVKK RPC, and all 5 Turkish sample clubs in clean UTF-8):
    - **Option 1 (Supabase Dashboard — Fastest, No `psql` needed):** Open **SQL Editor → New Query**, paste the full contents of `database/backup/clubhub_full_backup.sql`, and click **Run**.
    - **Option 2 (CLI via `psql`):**
      ```cmd

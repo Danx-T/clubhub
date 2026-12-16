@@ -1,6 +1,6 @@
 {
   "name": "clubhub-backend",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "ClubHub Node.js + Express REST API",
   "private": true,
   "type": "module",
