@@ -14,7 +14,8 @@ ClubHub replaces scattered spreadsheets and messaging groups with a single respo
 | **Web Application (HTTPS)** | https://clubhub-zeta.vercel.app | Vercel (React 18 + Vite SPA) |
 | **REST API & Health Check** | https://clubhub-api-prod-qgfz.onrender.com/api/health | Render EU (Node.js + Express ESM) |
 | **Database & Managed Auth** | Supabase PostgreSQL — EU Central (`eu-central-1`, Frankfurt) | Supabase (7 Tables + RLS + KVKK RPC) |
-| **Scrum Board (17 / 17 Done)** | https://github.com/users/Danx-T/projects/2 | GitHub Projects |
+| **Scrum Board (Public, 17 / 17 Done)** | https://github.com/users/Danx-T/projects/2 | GitHub Projects |
+| **GitHub Release (`v1.0`)** | https://github.com/Danx-T/clubhub/releases/tag/v1.0 | Tagged Release + Known Limitations |
 
 > *Note:* Render's free tier spins down after 15 minutes of inactivity; the first request after idle wakes the API in ~20–40 seconds, after which responses are instant.
 
@@ -51,7 +52,6 @@ ClubHub replaces scattered spreadsheets and messaging groups with a single respo
 | **Milestone 3 — Consolidated IEEE Final Documentation** | [docs/milestone-3/04-final-ieee-project-documentation.md](docs/milestone-3/04-final-ieee-project-documentation.md) |
 | **Milestone 3 — Git SCM Audit Report** | [docs/milestone-3/01-git-scm-audit-report.md](docs/milestone-3/01-git-scm-audit-report.md) |
 | **Milestone 3 — Final 13-Week EVM & CCB Report** | [docs/milestone-3/03-final-evm-and-closure-report.md](docs/milestone-3/03-final-evm-and-closure-report.md) |
-| **Milestone 3 — Oral Defense Slides & Live Demo Script** | [docs/milestone-3/05-oral-defense-slides-and-demo-script.md](docs/milestone-3/05-oral-defense-slides-and-demo-script.md) |
 | **Milestone 3 — Final Acceptance Checklist (`v1.0`)** | [docs/milestone-3/06-final-acceptance-checklist-v1.0.md](docs/milestone-3/06-final-acceptance-checklist-v1.0.md) |
 | **Defense-Day Local Demo Fallback Playbook (`Risk R-08`)** | [docs/milestone-3/02-local-demo-fallback-guide.md](docs/milestone-3/02-local-demo-fallback-guide.md) |
 | **QA, 3-Role RBAC & KVKK Test Report (`60/60 PASS`)** | [docs/testing/functional-and-rbac-test-report.md](docs/testing/functional-and-rbac-test-report.md) |
