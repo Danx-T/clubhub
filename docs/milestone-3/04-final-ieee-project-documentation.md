@@ -144,14 +144,14 @@ flowchart LR
 
 ### 4.4 Backend REST API & Frontend Route Architecture
 - **Express Routers (`backend/src/routes/`):** `/api/health`, `/api/auth`, `/api/clubs`, `/api/memberships`, `/api/surveys`, `/api/events`, `/api/reports` (including `/api/reports/members/csv` exposing `Content-Disposition` via CORS).
-- **React SPA Routes (`frontend/src/pages/`):** `/login`, `/signup`, `/` (role-tailored home shortcuts), `/clubs`, `/my-memberships`, `/surveys`, `/events`, `/account`, `/board/members`, `/board/surveys`, `/board/events`, `/reports`, `/staff/clubs`, guarded by `ProtectedRoute` and responsive role-filtered `Navbar`.
+- **React SPA Routes (`frontend/src/pages/`):** `/login`, `/signup`, `/` (role-tailored home shortcuts), `/clubs`, `/memberships`, `/surveys`, `/events`, `/my-registrations`, `/account`, `/board/members`, `/board/surveys`, `/board/events`, `/reports`, `/staff/clubs`, guarded by `ProtectedRoute` and responsive role-filtered `Navbar`.
 
 ---
 
 ## 5. Software Verification, RBAC Security & Live Pilot Validation (IEEE 829)
 
 ### 5.1 Automated & Interactive QA Verification Results (`WBS 5.1.1`)
-All verification suites executed cleanly against the live Supabase EU database with **100% pass rate** and **zero open critical/blocking defects** (detailed in [functional-and-rbac-test-report.md](file:///c:/Users/danya/Masaüstü/software_pm/docs/testing/functional-and-rbac-test-report.md)):
+All verification suites executed cleanly against the live Supabase EU database with **100% pass rate** and **zero open critical/blocking defects** (detailed in [functional-and-rbac-test-report.md](../testing/functional-and-rbac-test-report.md)):
 
 | Verification Suite | Scope / Command | Passed / Total | Criteria Verified |
 | --- | --- | :---: | --- |
@@ -187,19 +187,19 @@ All 5 minor/medium defects identified during QA (`DEF-01` inactive club access g
 - **Production Infrastructure (`WBS 6.1.1`):**
   - Managed HTTPS/TLS certificates auto-provisioned by Vercel (`clubhub-zeta.vercel.app`) and Render EU (`clubhub-api-prod-qgfz.onrender.com`), avoiding manual SSL administration (`Risk R-09`).
   - Zero secrets committed to Git; runtime configuration isolated strictly to platform environment variables (`docs/deployment/production-release-checklist.md`) and validated via `npm run prod:check`.
-- **End-User Guide:** Concise Turkish onboarding handbook for Students, Club Board Members, and SKS Staff delivered at [clubhub-end-user-guide.md](file:///c:/Users/danya/Masaüstü/software_pm/docs/user-guide/clubhub-end-user-guide.md).
-- **Defense-Day Fallback Resilience (`Risk R-08`):** A single-file, zero-PII PostgreSQL restore dump ([clubhub_full_backup.sql](file:///c:/Users/danya/Masaüstü/software_pm/database/backup/clubhub_full_backup.sql), `553` lines, `23,126` bytes) paired with a tiered 2/8/10-minute recovery playbook ([02-local-demo-fallback-guide.md](file:///c:/Users/danya/Masaüstü/software_pm/docs/milestone-3/02-local-demo-fallback-guide.md)) guarantees continuity even if cloud free tiers pause or campus Wi-Fi fails.
+- **End-User Guide:** Concise Turkish onboarding handbook for Students, Club Board Members, and SKS Staff delivered at [clubhub-end-user-guide.md](../user-guide/clubhub-end-user-guide.md).
+- **Defense-Day Fallback Resilience (`Risk R-08`):** A single-file, zero-PII PostgreSQL restore dump ([clubhub_full_backup.sql](../../database/backup/clubhub_full_backup.sql), `553` lines, `22,342` bytes, clean UTF-8) paired with a tiered 2/8/10-minute recovery playbook ([02-local-demo-fallback-guide.md](02-local-demo-fallback-guide.md)) guarantees continuity even if cloud free tiers pause or campus Wi-Fi fails.
 
 ---
 
 ## 7. Software Configuration Management (SCM) Audit & Final EVM Closure
 
-### 7.1 Git SCM Audit Highlights ([01-git-scm-audit-report.md](file:///c:/Users/danya/Masaüstü/software_pm/docs/milestone-3/01-git-scm-audit-report.md))
-- **Branching Discipline:** Clean `topic → dev → main → v1.0` promotion model across 17 WBS topic branches and **21 merged Pull Requests** (`#18`–`#38`, plus final M3 closure PRs).
+### 7.1 Git SCM Audit Highlights ([01-git-scm-audit-report.md](01-git-scm-audit-report.md))
+- **Branching Discipline:** Clean `topic → dev → main → v1.0` promotion model across 17 WBS topic branches and **23 merged Pull Requests** (`#18`–`#40`).
 - **Balanced 3-Member Commit History:** **56 total planned commits** (`Danx-T: 19 [33.9%]`, `devrandumann: 18 [32.1%]`, `mtahasen: 19 [33.9%]`), aligning directly with the equal `60h/60h/60h` effort split.
-- **CI/CD & Hygiene:** **42 / 42 (`100%`)** GitHub Actions CI runs (`ClubHub CI & Staging Check`: Node 20 backend syntax check + Vite production build) succeeded; **0** `.env` or secret files exist anywhere in Git history; **17 / 17** WBS packages tracked 1-to-1 on GitHub Projects Board #2.
+- **CI/CD & Hygiene:** **46 / 46 (`100%`)** GitHub Actions CI runs (`ClubHub CI & Staging Check`: Node 20 backend syntax check + Vite production build) succeeded; **0** `.env` or secret files exist anywhere in Git history; **17 / 17** WBS packages tracked 1-to-1 and marked `Done` on GitHub Projects Board #2.
 
-### 7.2 Final 13-Week EVM & CCB Summary ([03-final-evm-and-closure-report.md](file:///c:/Users/danya/Masaüstü/software_pm/docs/milestone-3/03-final-evm-and-closure-report.md))
+### 7.2 Final 13-Week EVM & CCB Summary ([03-final-evm-and-closure-report.md](03-final-evm-and-closure-report.md))
 - **Final EVM Metrics (Gate 6 — Week 13 / Day 65):** `BAC = PV = EV = AC = 180.0h` (`88 / 88 SP`), `SV = 0.0h`, `CV = 0.0h`, **`SPI = 1.00`**, **`CPI = 1.00`**, `EAC = 180.0h`, `VAC = 0.0h`.
 - **Budget & Contingency:** **`0 TRY`** direct cash cost; **`0.0h / 18.0h`** contingency reserve consumed; all 3 squad members stayed within the `≤ 6.0h/week` cap (`DT: 60.0h`, `DD: 60.0h`, `MT: 60.0h`).
 - **Change Control (`ccb-change-log.md`):** **0** unauthorized baseline changes; minor QA defect fixes (`5.1.1`) and pilot UX refinements (`5.2.1`) were absorbed cleanly within their existing WBS effort budgets.
@@ -217,7 +217,7 @@ All 5 minor/medium defects identified during QA (`DEF-01` inactive club access g
 | **`AC3`** | Event registration `< 1 min` (`≥ 5` students) | Live HTTPS pilot trials: `12.0s`, `8.5s`, `9.4s`, `12.2s`, `9.2s` → **Mean `10.3s`** (`< 60s`) | **PASS** |
 | **`AC4`** | `≥ 80%` pilot tester satisfaction | Live HTTPS pilot sessions: **`9 / 9` (`100%`) satisfactory**, mean **`4.46 / 5`** | **PASS** |
 | **`AC5`** | 3-role RBAC isolation | `22/22` live negative RBAC tests (`testRbacSecurity.js`) + live browser `403` verification | **PASS** |
-| **`AC6`** | 0 open critical / blocking defects | `DEF-01`–`DEF-05` closed; `65/65` QA & smoke checks green; `42/42` CI builds green | **PASS** |
+| **`AC6`** | 0 open critical / blocking defects | `DEF-01`–`DEF-05` closed; `65/65` QA & smoke checks green; `46/46` CI builds green | **PASS** |
 | **`AC7`** | KVKK data minimization, consent & deletion | EU `eu-central-1` DB, 4-field user PII minimum, explicit consent modal, verified `DELETE /api/auth/account`, zero PII in anonymous summaries | **PASS** |
 | **`AC8`** | M1 (W4), M2 (W7), M3 + Defense (W13) on time | M1, M2, and consolidated M3 IEEE package + `v1.0` production release delivered on schedule | **PASS** |
 

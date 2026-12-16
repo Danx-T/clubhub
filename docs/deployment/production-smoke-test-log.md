@@ -45,5 +45,5 @@ Once `main` is connected on Render (`clubhub-api-prod`) and Vercel, re-verify th
 
 ```bash
 cd backend
-API_BASE_URL=https://<your-render-prod-service>.onrender.com npm run smoke:test
+API_BASE_URL=https://clubhub-api-prod-qgfz.onrender.com npm run smoke:test
 ```

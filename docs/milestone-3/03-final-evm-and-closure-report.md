@@ -75,7 +75,7 @@ Per Charter §3.5, every squad member remained within the **60.0-hour total allo
 
 ## 5. Change Control Board (CCB) Closure Summary
 
-Throughout the 13-week lifecycle (see [ccb-change-log.md](file:///c:/Users/danya/Masaüstü/software_pm/docs/governance/ccb-change-log.md)):
+Throughout the 13-week lifecycle (see [ccb-change-log.md](../governance/ccb-change-log.md)):
 - **Formal Scope / Schedule / Budget Change Requests (`CR`):** **0** — the approved Milestone 1 Scope Baseline and Milestone 2 WBS/Schedule/Effort Baselines remained 100% intact.
 - **In-Scope Quality & Pilot Refinements (Zero Baseline Impact):**
   - **Sprint 4 QA (`5.1.1`, `#41`–`#43`):** 5 minor defects (`DEF-01`–`DEF-05`: inactive club lookup guard, UUID query guard, favicon 404, account page copy formatting, React Router v7 flags) resolved inside `5.1.1`.
@@ -86,7 +86,7 @@ Throughout the 13-week lifecycle (see [ccb-change-log.md](file:///c:/Users/danya
 
 ## 6. Final 10-Item Risk Register Closure Review (`R-01`–`R-10`)
 
-Every risk defined in Milestone 2 ([04-risk-register.md](file:///c:/Users/danya/Masaüstü/software_pm/docs/milestone-2/04-risk-register.md)) is formally closed with documented execution outcomes:
+Every risk defined in Milestone 2 ([04-risk-register.md](../milestone-2/04-risk-register.md)) is formally closed with documented execution outcomes:
 
 | Risk ID | Initial Zone (`RE`) | Owner | Occurred? | Final Execution Outcome & Closure Evidence | Final Status |
 | :---: | :---: | :---: | :---: | --- | :---: |

@@ -2,11 +2,11 @@
 -- Generated for WBS 6.1.1 / Risk R-08 (Zero Personal User PII Included)
 
 -- ============================================================================
--- ClubHub (CLUBHUB-001) â€” Initial 7-Table PostgreSQL Schema
--- WBS 2.2.1 â€” Commit #10 (Lead: MT)
--- Target: Supabase PostgreSQL (EU Region â€” eu-central-1, KVKK Compliant)
+-- ClubHub (CLUBHUB-001) — Initial 7-Table PostgreSQL Schema
+-- WBS 2.2.1 — Commit #10 (Lead: MT)
+-- Target: Supabase PostgreSQL (EU Region — eu-central-1, KVKK Compliant)
 --
--- Tables (7 ILFs per Milestone 2 Â§3.2):
+-- Tables (7 ILFs per Milestone 2 §3.2):
 --   1. users
 --   2. clubs
 --   3. memberships
@@ -141,7 +141,7 @@ CREATE INDEX IF NOT EXISTS idx_survey_responses_survey
   ON public.survey_responses (survey_id);
 
 -- ----------------------------------------------------------------------------
--- 6. EVENTS (Direct club board creation â€” no approval workflow or room booking)
+-- 6. EVENTS (Direct club board creation — no approval workflow or room booking)
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.events (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -190,8 +190,8 @@ CREATE TRIGGER trg_event_registrations_updated_at
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
 -- ============================================================================
--- ClubHub (CLUBHUB-001) â€” Row-Level Security (RLS) Policies & KVKK Deletion
--- WBS 2.2.1 â€” Commit #11 (Lead: MT)
+-- ClubHub (CLUBHUB-001) — Row-Level Security (RLS) Policies & KVKK Deletion
+-- WBS 2.2.1 — Commit #11 (Lead: MT)
 -- Requires: database/001_initial_schema.sql
 --
 -- Enforces:
@@ -513,41 +513,41 @@ END;
 $$;
 
 -- ============================================================================
--- ClubHub (CLUBHUB-001) â€” Sample Campus Clubs Seed Data
--- WBS 4.1.1 â€” Commit #22 (Lead: MT)
+-- ClubHub (CLUBHUB-001) — Sample Campus Clubs Seed Data
+-- WBS 4.1.1 — Commit #22 (Lead: MT)
 -- Idempotent seed script for staging/demo testing and Turkish UTF-8 checks.
 -- ============================================================================
 
 INSERT INTO public.clubs (name, description, activity_areas, is_active)
 VALUES
   (
-    'YazÄ±lÄ±m ve Yapay Zeka KulÃ¼bÃ¼',
-    'HaftalÄ±k kodlama atÃ¶lyeleri, aÃ§Ä±k kaynak projeleri ve yapay zeka seminerleri dÃ¼zenleyen Ã¶ÄŸrenci topluluÄŸu.',
-    ARRAY['Web GeliÅŸtirme', 'Yapay Zeka', 'AÃ§Ä±k Kaynak'],
+    'Yazılım ve Yapay Zeka Kulübü',
+    'Haftalık kodlama atölyeleri, açık kaynak projeleri ve yapay zeka seminerleri düzenleyen öğrenci topluluğu.',
+    ARRAY['Web Geliştirme', 'Yapay Zeka', 'Açık Kaynak'],
     TRUE
   ),
   (
-    'Robotik ve Otomasyon KulÃ¼bÃ¼',
-    'GÃ¶mÃ¼lÃ¼ sistemler, otonom araÃ§lar ve ulusal robotik yarÄ±ÅŸmalarÄ± iÃ§in takÄ±m Ã§alÄ±ÅŸmalarÄ± yÃ¼rÃ¼ten mÃ¼hendislik kulÃ¼bÃ¼.',
-    ARRAY['GÃ¶mÃ¼lÃ¼ Sistemler', 'IoT', 'DonanÄ±m'],
+    'Robotik ve Otomasyon Kulübü',
+    'Gömülü sistemler, otonom araçlar ve ulusal robotik yarışmaları için takım çalışmaları yürüten mühendislik kulübü.',
+    ARRAY['Gömülü Sistemler', 'IoT', 'Donanım'],
     TRUE
   ),
   (
-    'FotoÄŸrafÃ§Ä±lÄ±k ve GÃ¶rsel Sanatlar KulÃ¼bÃ¼',
-    'KampÃ¼s iÃ§i fotoÄŸraf yÃ¼rÃ¼yÃ¼ÅŸleri, dÃ¶nem sonu sergileri ve temel gÃ¶rsel tasarÄ±m eÄŸitimleri dÃ¼zenler.',
-    ARRAY['FotoÄŸrafÃ§Ä±lÄ±k', 'Sergi', 'TasarÄ±m'],
+    'Fotoğrafçılık ve Görsel Sanatlar Kulübü',
+    'Kampüs içi fotoğraf yürüyüşleri, dönem sonu sergileri ve temel görsel tasarım eğitimleri düzenler.',
+    ARRAY['Fotoğrafçılık', 'Sergi', 'Tasarım'],
     TRUE
   ),
   (
-    'GiriÅŸimcilik ve Kariyer KulÃ¼bÃ¼',
-    'SektÃ¶r profesyonelleriyle sÃ¶yleÅŸiler, CV atÃ¶lyeleri ve Ã¶ÄŸrenci giriÅŸimcilik etkinlikleri organize eder.',
-    ARRAY['GiriÅŸimcilik', 'Kariyer', 'Mentorluk'],
+    'Girişimcilik ve Kariyer Kulübü',
+    'Sektör profesyonelleriyle söyleşiler, CV atölyeleri ve öğrenci girişimcilik etkinlikleri organize eder.',
+    ARRAY['Girişimcilik', 'Kariyer', 'Mentorluk'],
     TRUE
   ),
   (
-    'DoÄŸa SporlarÄ± ve Gezi KulÃ¼bÃ¼',
-    'Hafta sonu doÄŸa yÃ¼rÃ¼yÃ¼ÅŸleri, sÃ¼rdÃ¼rÃ¼lebilir Ã§evre etkinlikleri ve kamp organizasyonlarÄ± gerÃ§ekleÅŸtirir.',
-    ARRAY['Trekking', 'KampÃ§Ä±lÄ±k', 'Ã‡evre'],
+    'Doğa Sporları ve Gezi Kulübü',
+    'Hafta sonu doğa yürüyüşleri, sürdürülebilir çevre etkinlikleri ve kamp organizasyonları gerçekleştirir.',
+    ARRAY['Trekking', 'Kampçılık', 'Çevre'],
     TRUE
   )
 ON CONFLICT (name) DO NOTHING;
